@@ -23,14 +23,6 @@ const projects = [
   },
   {
     number: '03',
-    title: 'Plataforma de vistorias imobiliárias',
-    subtitle: 'Gestão e laudos padronizados',
-    slug: '/projetos/vistorias-imobiliarias',
-    description:
-      'Sistema completo para gestão de vistorias, com estruturação de ambientes, itens, registros e geração de laudos padronizados. Projeto criado para substituir processos manuais, melhorar a organização dos dados e garantir consistência nas entregas.',
-  },
-  {
-    number: '04',
     title: 'Automação de atendimento via WhatsApp',
     subtitle: 'Agendamento e qualificação automatizados',
     slug: '/projetos/automacao-whatsapp',
