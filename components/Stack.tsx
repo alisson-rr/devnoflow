@@ -3,14 +3,25 @@
 import FadeIn from './FadeIn';
 
 const stack = [
-  'React (TypeScript)',
+  'N8N',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'LLMs',
+  'RAG',
+  'Embeddings',
+  'RabbitMQ',
+  'Vectores',
   'React Native',
-  'Bubble',
-  'Supabase',
-  'n8n',
-  'Integrações via API',
-  'Automações e lógica de backend',
+  'Node.js',
+  'HTML / CSS',
+  'PostgreSQL',
+  'ClaudeCode',
+  'Gemini',
   'OpenAI',
+  'Supabase',
+  'Integrações API',
+  'Bubble'
 ];
 
 export default function Stack() {
