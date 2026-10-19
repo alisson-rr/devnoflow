@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import ProjetoLayout from '@/components/ProjetoLayout';
+import type { Metadata } from "next";
+import ProjetoLayout from "@/components/ProjetoLayout";
 
 export const metadata: Metadata = {
-  title: 'Agenda Magnética — Alisson Rosa',
+  title: "Agenda Magnética",
   description:
-    'Plataforma de gestão e automação para clínicas. Sistema completo integrando agendamentos, clientes, profissionais, serviços e financeiro.',
+    "Plataforma de gestão para clínicas, com agendamentos, clientes, profissionais, serviços e controle financeiro.",
 };
 
 export default function AgendaMagneticaPage() {
@@ -12,40 +12,46 @@ export default function AgendaMagneticaPage() {
     <ProjetoLayout
       title="Agenda Magnética"
       subtitle="Plataforma de gestão e automação para clínicas"
+      image={{
+        src: "/assets/covers/agenda-magnetica.svg",
+        alt: "Composição da Agenda Magnética com agenda semanal e painel de gestão",
+        artwork: true,
+        presentation: true,
+      }}
       intro={[
-        'A Agenda Magnética é uma plataforma criada para organizar a rotina operacional de clínicas que dependem de agenda, atendimento recorrente e controle financeiro.',
-        'O foco do projeto nunca foi apenas "agendar horários", mas estruturar todo o funcionamento da clínica em um único sistema simples de operar.',
+        "A Agenda Magnética é uma plataforma criada para organizar a rotina operacional de clínicas que dependem de agenda, atendimento recorrente e controle financeiro.",
+        "Meu foco neste projeto foi conectar a agenda aos cadastros e ao financeiro, considerando as tarefas de quem acompanha o atendimento todos os dias.",
       ]}
       problema={{
-        text: 'Antes da plataforma, a operação era fragmentada:',
+        text: "O projeto aborda a organização de rotinas como:",
         items: [
-          'Agendas separadas',
-          'Controle financeiro manual',
-          'Atendimentos desorganizados',
-          'Dependência excessiva da recepção',
+          "Agendas de diferentes profissionais",
+          "Registro de entradas e pendências financeiras",
+          "Acompanhamento dos atendimentos",
+          "Consulta de informações pela recepção",
         ],
         closing:
-          'Isso gerava erros, retrabalho e pouca previsibilidade no dia a dia.',
+          "Essas rotinas precisam compartilhar as informações de clientes, serviços e horários.",
       }}
       construido={{
-        text: 'Sistema web completo com:',
+        text: "Sistema web com:",
         items: [
-          'Gestão de clientes, profissionais e serviços',
-          'Agenda visual por dia, semana e horário',
-          'Controle financeiro com visão clara de entradas e pendências',
-          'Dashboards operacionais para acompanhamento diário',
-          'Estrutura pensada para uso contínuo, sem dependência de planilhas',
+          "Gestão de clientes, profissionais e serviços",
+          "Agenda visual por dia, semana e horário",
+          "Controle financeiro com entradas e pendências",
+          "Dashboards operacionais para acompanhamento diário",
+          "Cadastros e informações operacionais reunidos na plataforma",
         ],
       }}
       decisoes={[
-        'Foco em fluxo simples para quem opera o sistema todos os dias',
-        'Redução máxima de cliques e telas desnecessárias',
-        'Organização da lógica de negócio antes do visual',
-        'Estrutura preparada para crescimento sem virar bagunça',
+        "Foco em fluxo simples para quem opera o sistema todos os dias",
+        "Acesso às informações usadas na rotina de atendimento",
+        "Organização da lógica de negócio antes do visual",
+        "Conexão entre agenda, cadastros e controle financeiro",
       ]}
       resultado={[
-        'A clínica passou a operar com mais controle, menos erro e mais clareza sobre o próprio negócio.',
-        'O sistema deixou de ser apenas uma agenda e passou a ser parte central da operação.',
+        "A entrega reúne agenda, cadastros, financeiro e painéis operacionais em uma plataforma web.",
+        "O caso apresenta meu trabalho com fluxos de atendimento e organização de regras de negócio para clínicas.",
       ]}
     />
   );

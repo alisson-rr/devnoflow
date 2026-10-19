@@ -1,50 +1,57 @@
-import type { Metadata } from 'next';
-import ProjetoLayout from '@/components/ProjetoLayout';
+import type { Metadata } from "next";
+import ProjetoLayout from "@/components/ProjetoLayout";
 
 export const metadata: Metadata = {
-  title: 'Vistorias Imobiliárias — Alisson Rosa',
+  title: "Vistorias Imobiliárias",
   description:
-    'Plataforma de vistorias imobiliárias. Sistema completo para gestão de vistorias, padronização e controle de laudos.',
+    "Plataforma de vistorias imobiliárias, com organização de ambientes, registro de itens e apoio à geração de laudos.",
 };
 
 export default function VistoriasImobiliariasPage() {
   return (
     <ProjetoLayout
-      title="Plataforma de vistorias imobiliárias"
+      title="RiosVist"
+      image={{
+        src: "/assets/covers/riosvist.svg",
+        alt: "Composição do RiosVist com registro de divergências fictícias",
+        artwork: true,
+        presentation: true,
+      }}
       subtitle="Organização, padronização e controle de laudos"
       intro={[
-        'Sistema desenvolvido para estruturar o processo de vistorias imobiliárias, substituindo fluxos manuais e pouco confiáveis por uma operação digital organizada.',
+        "Sistema voltado ao registro de vistorias imobiliárias, com informações organizadas por ambiente e item vistoriado.",
+        "Meu foco neste projeto foi estruturar os dados coletados em campo e sua utilização na preparação dos laudos.",
       ]}
       problema={{
-        text: 'O processo tradicional envolvia:',
+        text: "O projeto considera as necessidades de registro da vistoria:",
         items: [
-          'Registros manuais',
-          'Informações inconsistentes',
-          'Dificuldade de padronização',
-          'Retrabalho na geração de laudos',
+          "Identificação dos ambientes",
+          "Descrição dos itens vistoriados",
+          "Padronização das informações coletadas",
+          "Organização dos registros para os laudos",
         ],
         closing:
-          'Isso comprometia qualidade, tempo e confiabilidade dos dados.',
+          "A estrutura relaciona cada registro ao ambiente e ao item correspondente.",
       }}
       construido={{
-        text: 'Plataforma completa para:',
+        text: "Plataforma para:",
         items: [
-          'Cadastro e organização de ambientes',
-          'Controle de itens vistoriados',
-          'Registro estruturado de informações',
-          'Padronização dos dados coletados',
-          'Apoio à geração de laudos consistentes',
+          "Cadastro e organização de ambientes",
+          "Controle de itens vistoriados",
+          "Registro estruturado de informações",
+          "Padronização dos dados coletados",
+          "Apoio à geração de laudos a partir dos registros",
         ],
       }}
       decisoes={[
-        'Foco forte em usabilidade no campo',
-        'Estrutura rígida o suficiente para padronizar, flexível para adaptar',
-        'Organização clara dos dados para uso posterior',
-        'Eliminação de etapas manuais desnecessárias',
+        "Foco em usabilidade durante a coleta em campo",
+        "Estrutura rígida o suficiente para padronizar, flexível para adaptar",
+        "Organização clara dos dados para uso posterior",
+        "Conexão entre o registro da vistoria e a preparação dos laudos",
       ]}
       resultado={[
-        'O processo de vistoria se tornou mais rápido, organizado e confiável.',
-        'Menos erro, menos retrabalho e mais consistência na entrega final.',
+        "A entrega reúne ambientes, itens e informações da vistoria em registros estruturados para apoiar os laudos.",
+        "O caso apresenta minha atuação na organização de dados e fluxos de trabalho para vistorias imobiliárias.",
       ]}
     />
   );

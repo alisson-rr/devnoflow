@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import ProjetosPageContent from '@/components/ProjetosPage';
+import type { Metadata } from "next";
+import ProjetosPageContent from "@/components/ProjetosPage";
 
 export const metadata: Metadata = {
-  title: 'Projetos e Experiências — Alisson Rosa',
+  title: "Todos os projetos",
   description:
-    'Todos os projetos, plataformas, automações, landing pages e experiências de desenvolvimento de Alisson Rosa.',
+    "Uma seleção do meu trabalho com aplicações web, sistemas de gestão, integrações e automações.",
 };
 
 export default function ProjetosPage() {
