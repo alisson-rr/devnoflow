@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { catalogCopy } from "@/lib/catalog-copy";
+import { copy, type Locale } from "@/lib/portfolio-copy";
+import { sitePath } from "@/lib/site";
 import {
   Contact,
-  FeaturedProjects,
   Footer,
   Header,
-  ProjectCards,
   PresentationNote,
 } from "./Portfolio";
+import { AvanceHighlight, ProjectCards } from "./ProjectHighlights";
 
 const categories: {
   label: string;
@@ -182,35 +184,32 @@ const categories: {
   },
 ];
 
-export default function ProjetosPageContent() {
+export default function ProjetosPageContent({ locale = "pt" }: { locale?: Locale }) {
+  const catalog = catalogCopy[locale];
+  const projects = copy[locale].projects;
   return (
     <>
-      <Header />
-      <main className="projects-page" id="conteudo">
+      <Header locale={locale} page="projects" />
+      <main className="projects-page" id="conteudo" tabIndex={-1}>
         <section className="shell">
           <div className="page-intro">
-            <p className="eyebrow">Todos os projetos</p>
-            <h1>Todos os projetos</h1>
-            <p>
-              Meu repertório reúne produtos, sistemas e experiências em
-              diferentes contextos. Minha experiência inclui projetos próprios,
-              trabalhos em parceria e participações em projetos de empresas.
-            </p>
+            <h1>{projects.all}</h1>
+            <p>{catalog.intro}</p>
           </div>
-          <FeaturedProjects />
-          <ProjectCards includeSecondary />
-          <PresentationNote />
+          <AvanceHighlight locale={locale} />
+          <ProjectCards locale={locale} includeSecondary />
+          <PresentationNote locale={locale} />
           {categories.map((category) => (
             <section key={category.label}>
               <div className="experience-heading">
-                <p className="eyebrow">Catálogo de experiências</p>
-                <h2>{category.label}</h2>
+                <h2>{catalog.categoryLabels[category.label] ?? category.label}</h2>
               </div>
               <div className="experience-list">
                 {category.projects.map((item) => {
+                  const display = { ...item, ...catalog.projects[item.name] };
                   const content = (
                     <>
-                      <span>{item.type}</span>
+                      <span>{display.type}</span>
                       <div className="catalog-body">
                         {item.image && (
                           <div
@@ -219,21 +218,21 @@ export default function ProjetosPageContent() {
                           >
                             <Image
                               src={item.image}
-                              alt={item.imageAlt || item.name}
+                              alt={display.imageAlt || display.name}
                               width={400}
                               height={260}
                               sizes="(max-width:760px) 80vw, 160px"
                             />
                           </div>
                         )}
-                        <h3>{item.name}</h3>
-                        <p>{item.text}</p>
+                        <h3>{display.name}</h3>
+                        <p>{display.text}</p>
                       </div>
-                      {item.href && <ArrowUpRight size={22} />}
+                      {item.href && <ArrowUpRight size={22} aria-hidden="true" />}
                     </>
                   );
                   return item.href ? (
-                    <Link href={item.href} key={item.name}>
+                    <Link href={sitePath(locale, { project: item.href.split("/").at(-1)! })} key={item.name}>
                       {content}
                     </Link>
                   ) : (
@@ -243,16 +242,11 @@ export default function ProjetosPageContent() {
               </div>
             </section>
           ))}
-          <p className="disclosure">
-            O catálogo registra experiências em diferentes etapas e contextos; a
-            presença de um projeto aqui não indica que esteja em operação hoje.
-            Apresento apenas os recortes que posso compartilhar, sem dados
-            pessoais ou informações confidenciais de clientes.
-          </p>
+          <p className="disclosure">{catalog.disclosure}</p>
         </section>
-        <Contact />
+        <Contact locale={locale} />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

@@ -19,14 +19,15 @@ npm run check:preview
 
 Para verificar outro endereço, use `npm run check:preview -- https://seu-dominio`.
 
-O smoke test verifica 14 páginas, imagens, 30 entradas únicas no catálogo, as seis telas principais da FixWear, a capa Medbrá e a remoção pública do Flow Life. Algumas interfaces usam dados fictícios de apresentação, identificados nas páginas.
+O teste verifica as rotas existentes, os três idiomas, o catálogo, as galerias dos projetos, a busca e as tags do blog, seus metadados, o RSS e o sitemap. Algumas interfaces usam dados fictícios de apresentação, identificados nas páginas.
 
 ## Estrutura
 
-- `components/Portfolio.tsx`: home, navegação e componentes compartilhados.
+- `components/PortfolioHome.tsx` e `components/Portfolio.tsx`: home, navegação e componentes compartilhados.
 - `components/ProjetoLayout.tsx`: estrutura dos casos.
 - `components/ProjetosPage.tsx`: catálogo.
-- `app/projetos/`: páginas dos projetos.
+- `app/(pt)/projetos/` e `app/(international)/`: rotas do portfólio por idioma.
+- `content/blog/` e `lib/blog.ts`: textos em Markdown e metadados dos artigos.
 - `public/assets/`: imagens do site.
 - `scripts/check-preview.mjs`: verificação HTTP sem dependências adicionais.
 

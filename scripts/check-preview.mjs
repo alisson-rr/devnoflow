@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 const base = process.argv[2] || "http://127.0.0.1:3087";
 const pages = {
-  "/": "Ideias ganham forma.",
+  "/": "Desenvolvedor Full Stack e automações com IA",
   "/projetos": "Avance Kids",
   "/projetos/fixwear": "FixWear",
   "/projetos/medbra": "Medbrá",
@@ -25,7 +25,7 @@ const presentationImages = {
   "/projetos/agenda-magnetica": "agenda-magnetica.svg",
   "/projetos/flowup": "flowup.svg",
 };
-const casePresentationImages = presentationImages;
+const caseSlugs = Object.keys(pages).filter((route) => route.startsWith("/projetos/")).map((route) => route.split("/").at(-1));
 for (const [route, expected] of Object.entries(pages)) {
   const response = await fetch(base + route);
   assert.equal(response.status, 200, route);
@@ -45,7 +45,7 @@ for (const [route, expected] of Object.entries(pages)) {
     `${route}: sem texto com codificação quebrada`,
   );
   if (presentationImages[route]) {
-    assert(html.includes(casePresentationImages[route]), `${route}: imagem de apresentação atual`);
+    assert(html.includes(presentationImages[route]), `${route}: imagem de apresentação atual`);
     assert(html.includes("dados fictícios"), `${route}: nota de apresentação`);
   }
   console.log(`OK ${route}`);
@@ -101,48 +101,49 @@ for (const asset of [
 }
 const home = await (await fetch(base + "/")).text();
 const catalog = await (await fetch(base + "/projetos")).text();
-for (const [route, asset] of Object.entries(presentationImages)) {
-  assert(catalog.includes(asset), `${asset}: imagem atual no catálogo`);
-  if (route !== "/projetos/iconico") {
-    assert(home.includes(asset), `${asset}: imagem atual na home`);
-  }
+for (const asset of [
+  "flowup-workflow-apresentacao-v2.webp", "agenda-magnetica-apresentacao-v2.webp",
+  "licitai-apresentacao-v2.webp", "embrapa-apresentacao-v2.webp",
+  "riosvist-apresentacao-v2.webp",
+]) {
+  assert(catalog.includes(asset), `${asset}: imagem no catálogo`);
+  assert(!home.includes(asset), `${asset}: miniatura fora da home`);
 }
-for (const html of [home, catalog]) {
-  assert(html.includes("dados fictícios"), "nota de apresentação na home e catálogo");
+for (const asset of ["04-montagem-peca.png", "08-painel-costureiro.png", "mobile-triagem-comunicacao-v2.webp", "mobile-plano-apresentacao-v2.webp"]) {
+  assert(home.includes(asset), `${asset}: tela do aplicativo na home`);
 }
+assert(!home.includes("atual-home.webp"), "landing antiga da FixWear fora da home");
+assert(home.includes("dados de demonstração") && catalog.includes("dados fictícios"), "notas de apresentação");
 assert.equal(
-  (home.match(/class="project-card"/g) || []).length,
-  5,
-  "5 projetos na galeria da home",
+  (home.match(/class="project-card"/g) || []).length + (home.match(/<article class="fixwear-feature/g) || []).length,
+  9,
+  "9 projetos na home",
 );
 assert.equal(
   (catalog.match(/class="project-card"/g) || []).length,
-  7,
-  "7 projetos visuais no catálogo",
+  10,
+  "10 cards menores no catálogo",
 );
 const titles = [...catalog.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) =>
   m[1].replace(/<[^>]*>/g, "").trim(),
 );
-assert.equal(titles.length, 30, "30 entradas representadas");
+assert.equal(titles.length, 32, "32 entradas representadas");
 assert.equal(new Set(titles).size, titles.length, "catálogo sem duplicatas");
-assert(
-  home.indexOf("01 / FixWear") < home.indexOf("02 / Avance Kids"),
-  "ordem dos destaques",
-);
+assert(home.includes('id="fixwear"') && home.includes('id="avance-kids"'), "destaques no catálogo da home");
 assert(
   (home.match(/href="\/projetos"/g) || []).length >= 2,
   "catálogo na navegação e chamada da home",
 );
 console.log(
-  `OK: ${Object.keys(pages).length} páginas, ${imageAssets.length} imagens, 30 entradas sem duplicatas e 5 prints fora da pasta pública.`,
+  `OK: ${Object.keys(pages).length} rotas existentes, ${imageAssets.length} imagens, 32 entradas sem duplicatas e 5 prints fora da pasta pública.`,
 );
 
 const avance = await (await fetch(base + "/projetos/avance-kids")).text();
 assert.equal((avance.match(/class="phone-preview"/g) || []).length, 5, "5 telas completas do app no case");
 assert(avance.includes("retrato sintético"), "origem do retrato informada");
 
+assert(avance.includes("capa-artistica-v1.png"), "arte Avance preservada no case");
 for (const html of [home, catalog, avance]) {
-  assert(html.includes("capa-artistica-v1.png"), "arte Avance nos destaques e case");
   assert(!html.includes("ClinicFlow"), "nome correto da Agenda Magnética");
 }
 for (const [route, asset] of Object.entries({"/projetos/artbe":"artbe.png", "/projetos/medbra":"medbra-art.png"})) {
@@ -164,3 +165,70 @@ assert(!fixwear.includes("atual-login.webp")&&!fixwear.includes("atual-perfis.we
 assert(fixwear.includes("O problema")&&fixwear.includes("A solução no produto"),"texto concreto do case FixWear");
 assert(fixwear.includes("valores fictícios"),"exemplos FixWear identificados");
 console.log("OK: seis telas FixWear, Medbrá e remoções solicitadas.");
+
+const official = "https://devnoflow.vercel.app";
+const canonicalUrl = (path) => official + (path === "/" ? "" : path);
+const regionalRoutes = [["pt-BR", "/", "/projetos"], ["en", "/en", "/en/projects"], ["es", "/es", "/es/proyectos"]];
+const localizedCases = regionalRoutes.map(([lang, , index]) => caseSlugs.map((slug) => ({
+  lang, url: `${index}/${lang !== "pt-BR" && slug === "vistorias-imobiliarias" ? "riosvist" : slug}`,
+})));
+for (const [localeIndex, [language, localHome, projectIndex]] of regionalRoutes.entries()) {
+  const routes = [{ lang: language, url: localHome }, { lang: language, url: projectIndex }, ...localizedCases[localeIndex]];
+  for (const [pageIndex, { lang, url }] of routes.entries()) {
+    const response = await fetch(base + url);
+    const html = await response.text();
+    assert.equal(response.status, 200, url);
+    assert(html.includes(`<html lang="${lang}"`), `${url}: idioma do documento`);
+    assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${url}: h1 único`);
+    assert(html.includes(`rel="canonical" href="${canonicalUrl(url)}"`), `${url}: canonical`);
+    assert(html.includes('property="og:locale"'), `${url}: idioma para compartilhamento`);
+    for (const [i, [alternateLang, alternateHome, alternateIndex]] of regionalRoutes.entries()) {
+      const path = pageIndex === 0 ? alternateHome : pageIndex === 1 ? alternateIndex : localizedCases[i][pageIndex - 2].url;
+      assert(html.toLowerCase().includes(`hreflang="${alternateLang.toLowerCase()}" href="${canonicalUrl(path)}"`), `${url}: alternativa ${alternateLang}`);
+    }
+    assert(!/vibe code|bubble|flutterflow/i.test(html), `${url}: posicionamento`);
+    assert(!/github\.com\/alisson-rr/i.test(html), `${url}: sem link do GitHub`);
+    if (pageIndex === 0) {
+      for (const anchor of ["projetos", "servicos", "sobre", "parcerias", "contato"]) assert(html.includes(`id="${anchor}"`), `${url}: ${anchor}`);
+      assert(html.includes('name="email"') && html.includes('name="message"'), `${url}: formulário`);
+      for (const reviewer of ["Leonardo Canalli", "Patrick Felipe Catricala"]) assert(html.includes(reviewer), `${url}: avaliação de ${reviewer}`);
+      const workana = html.match(/<ul[^>]+workana-reviews[^>]*>([\s\S]+?)<\/ul>/)?.[1] ?? "";
+      assert.equal((workana.match(/5(?:<!--[^>]*-->)*\/5/g) || []).length, 2, `${url}: duas avaliações de 5/5`);
+    }
+  }
+}
+assert.equal((await fetch(base + "/en/proyectos")).status, 404, "rota espanhola fora do locale inglês");
+console.log("OK: 3 homepages, 3 catálogos e 36 cases, com idioma e metadados por URL.");
+
+const posts = ["automacao-com-ia-no-whatsapp", "sistema-sob-medida-ou-planilha", "painel-administrativo-economia-de-tempo"];
+const blog = await (await fetch(base + "/blog")).text();
+assert(blog.includes('type="application/rss+xml"') && blog.includes("/blog/rss.xml"), "descoberta do RSS");
+for (const slug of posts) {
+  assert(blog.includes(`href="/blog/${slug}"`), `${slug}: listado no blog`);
+  const response = await fetch(`${base}/blog/${slug}`);
+  assert.equal(response.status, 200, slug);
+  const html = await response.text();
+  assert(html.includes('property="og:type" content="article"'), `${slug}: Open Graph`);
+  assert(html.includes(`rel="canonical" href="${official}/blog/${slug}"`), `${slug}: canonical`);
+  assert(html.includes('href="/#contato"'), `${slug}: CTA`);
+  assert(html.includes(`${slug}.webp`) && html.includes("<time dateTime="), `${slug}: capa e data`);
+}
+for (const query of ["q=automacao", "tag=WhatsApp"]) {
+  const matches = await (await fetch(`${base}/blog?${query}`)).text();
+  assert(matches.includes(`href="/blog/${posts[0]}"`) && !matches.includes(`href="/blog/${posts[1]}"`), `blog: filtro ${query}`);
+}
+const emptyBlog = await (await fetch(`${base}/blog?q=semcorrespondencia357`)).text();
+assert(emptyBlog.includes("Nenhum artigo corresponde"), "blog: estado vazio");
+assert.equal((await fetch(`${base}/blog/post-inexistente`)).status, 404, "blog: post inexistente");
+const feed = await fetch(`${base}/blog/rss.xml`);
+assert.match(feed.headers.get("content-type") ?? "", /^application\/rss\+xml/);
+const rss = await feed.text();
+assert.equal((rss.match(/<item>/g) || []).length, posts.length);
+const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+const robots = await fetch(`${base}/robots.txt`);
+assert.equal(robots.status, 200, "robots.txt");
+assert((await robots.text()).includes(`Sitemap: ${official}/sitemap.xml`), "descoberta do sitemap no robots.txt");
+for (const url of ["/blog", ...posts.map((slug) => `/blog/${slug}`), ...regionalRoutes.flatMap(([, h, p]) => [h, p]), ...localizedCases.flat().map(({ url }) => url)]) {
+  assert(sitemap.includes(`<loc>${official}${url}</loc>`), `${url}: sitemap`);
+}
+console.log("OK: blog, três artigos, busca, tags, RSS e sitemap.");
