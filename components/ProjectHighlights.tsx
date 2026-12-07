@@ -70,9 +70,10 @@ export function AvanceHighlight({ locale }: { locale: Locale }) {
 
 export function ProjectCards({ locale, includeSecondary = false }: { locale: Locale; includeSecondary?: boolean }) {
   const labels = copy[locale].projects;
+  const projects = projectHighlights.filter(({ slug }) => slug !== "avance-kids" && (includeSecondary || slug !== "licitai"));
   return (
     <div className="project-grid project-grid-text">
-      {projectHighlights.filter((project) => project.slug !== "avance-kids").map((project) => {
+      {projects.map((project) => {
         return (
           <article className="project-card" id={project.slug} key={project.slug}>
             <h3>{project.name}</h3>

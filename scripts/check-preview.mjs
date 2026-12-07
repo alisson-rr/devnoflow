@@ -100,16 +100,17 @@ const approvedPortuguese = {
   abrint: ["plataforma, aplicativo e backoffice do Abrint Global Congress, para 270 expositores, 30 mil visitantes e mais de 80h de conteúdo.", "projeto entregue e realizado."],
 };
 for (const [slug, facts] of Object.entries(approvedPortuguese)) {
-  const card = home.match(new RegExp(`<article[^>]*id="${slug}"[^>]*>[\\s\\S]*?</article>`))?.[0] ?? "";
-  assert(card.includes(`<dt>${slug === "abrint" ? "Escopo" : "O que resolve"}</dt>`), `${slug}: rótulo na home`);
+  const listing = slug === "licitai" ? catalog : home;
+  const card = listing.match(new RegExp(`<article[^>]*id="${slug}"[^>]*>[\\s\\S]*?</article>`))?.[0] ?? "";
+  assert(card.includes(`<dt>${slug === "abrint" ? "Escopo" : "O que resolve"}</dt>`), `${slug}: rótulo no card`);
   assert(card.includes("<dt>Status</dt>"), `${slug}: rótulo de status`);
   for (const text of facts) assert(card.includes(`<dd>${text}</dd>`), `${slug}: texto aprovado`);
   if (["flowup", "agenda-magnetica", "nexo-erp", "embrapa"].includes(slug)) assert(!card.includes("<img"), `${slug}: card apenas com texto`);
 }
 assert.equal(
   (home.match(/class="project-card"/g) || []).length + (home.match(/<article class="fixwear-feature/g) || []).length,
-  9,
-  "9 projetos na home",
+  8,
+  "8 projetos na home",
 );
 assert.equal(
   (catalog.match(/class="project-card"/g) || []).length,
@@ -179,11 +180,13 @@ for (const [localeIndex, [language, localHome, projectIndex]] of regionalRoutes.
     if (pageIndex === 0) {
       for (const anchor of ["projetos", "servicos", "sobre", "parcerias", "contato"]) assert(html.includes(`id="${anchor}"`), `${url}: ${anchor}`);
       assert(html.includes('name="email"') && html.includes('name="message"'), `${url}: formulário`);
-      assert.equal((html.match(/class="project-facts"/g) || []).length, 9, `${url}: nove projetos com escopo e status`);
+      assert.equal((html.match(/class="project-facts"/g) || []).length, 8, `${url}: oito projetos com escopo e status`);
+      assert(!html.includes("LicitAI"), `${url}: LicitAI fora da home`);
       for (const reviewer of ["Leonardo Canalli", "Patrick Felipe Catricala"]) assert(html.includes(reviewer), `${url}: avaliação de ${reviewer}`);
       const workana = html.match(/<ul[^>]+workana-reviews[^>]*>([\s\S]+?)<\/ul>/)?.[1] ?? "";
       assert.equal((workana.match(/5(?:<!--[^>]*-->)*\/5/g) || []).length, 2, `${url}: duas avaliações de 5/5`);
     }
+    if (pageIndex === 1) assert(html.includes('id="licitai"'), `${url}: LicitAI no catálogo`);
   }
 }
 assert.equal((await fetch(base + "/en/proyectos")).status, 404, "rota espanhola fora do locale inglês");
