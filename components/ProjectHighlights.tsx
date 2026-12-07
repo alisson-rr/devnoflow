@@ -6,6 +6,8 @@ import { copy, type Locale } from "@/lib/portfolio-copy";
 import { sitePath } from "@/lib/site";
 import { avanceScreens, projectHighlights, type ProjectScreen } from "./project-data";
 
+const homeCardSlugs = ["flowup", "agenda-magnetica", "nexo-erp", "fixwear", "abrint"];
+
 const secondary = [
   {
     name: "ICÔNICO!", slug: "iconico",
@@ -36,11 +38,10 @@ export function AppScreens({ screens, locale, priority = false }: { screens: Pro
 
 function ProjectFacts({ project, locale }: { project: (typeof projectHighlights)[number]; locale: Locale }) {
   const labels = copy[locale].projects;
-  const { summary, status } = project.copy[locale];
   return (
     <dl className="project-facts">
-      <div><dt>{project.slug === "abrint" ? labels.scope : labels.solves}</dt><dd>{summary}</dd></div>
-      <div><dt>{labels.status}</dt><dd>{status}</dd></div>
+      <dt>{project.slug === "abrint" ? labels.scope : labels.solves}</dt>
+      <dd>{project.copy[locale].summary}</dd>
     </dl>
   );
 }
@@ -70,7 +71,7 @@ export function AvanceHighlight({ locale }: { locale: Locale }) {
 
 export function ProjectCards({ locale, includeSecondary = false }: { locale: Locale; includeSecondary?: boolean }) {
   const labels = copy[locale].projects;
-  const projects = projectHighlights.filter(({ slug }) => slug !== "avance-kids" && (includeSecondary || slug !== "licitai"));
+  const projects = projectHighlights.filter(({ slug }) => slug !== "avance-kids" && (includeSecondary || homeCardSlugs.includes(slug)));
   return (
     <div className="project-grid project-grid-text">
       {projects.map((project) => {

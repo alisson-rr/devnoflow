@@ -21,7 +21,7 @@ const content = {
     contextTitle: ["Da peça escolhida", "ao serviço acompanhado."],
     context: [
       "A FixWear conecta quem precisa ajustar, consertar ou customizar uma roupa a profissionais da costura. O cliente encontra profissionais próximos, monta o pedido e acompanha as etapas do serviço. O profissional recebe os pedidos e organiza a execução, a agenda e as informações financeiras.",
-      "Minha atuação reúne interface e lógica da aplicação, do preenchimento do pedido às telas de operação do profissional.",
+      "Desenvolvi sozinho todo o aplicativo da FixWear, incluindo a interface e a lógica que conecta os clientes aos profissionais da costura.",
     ],
     website: "Visitar site público",
     problem: {
@@ -52,7 +52,7 @@ const content = {
     contextTitle: ["From choosing a garment", "to tracking the service."],
     context: [
       "FixWear connects people who need clothing altered, repaired, or customized with tailoring professionals. Customers find nearby providers, create an order, and follow each service stage. Tailors receive orders and organize their work, schedule, and finances.",
-      "I work on the application interface and logic, from creating orders to the tools tailors use to manage their work.",
+      "I built the entire FixWear app on my own, including the interface and the logic that connects customers with tailoring professionals.",
     ],
     website: "Visit the public website",
     problem: {
@@ -83,7 +83,7 @@ const content = {
     contextTitle: ["Desde la elección de la prenda", "hasta el seguimiento del servicio."],
     context: [
       "FixWear conecta a quienes necesitan ajustar, reparar o personalizar una prenda con profesionales de la costura. El cliente encuentra profesionales cercanos, arma el pedido y sigue las etapas del servicio. El profesional recibe los pedidos y organiza su ejecución, agenda e información financiera.",
-      "Trabajo en la interfaz y la lógica de la aplicación, desde la creación del pedido hasta las pantallas que el profesional usa para gestionar su trabajo.",
+      "Desarrollé por mi cuenta toda la aplicación de FixWear, incluida la interfaz y la lógica que conecta a los clientes con los profesionales de la costura.",
     ],
     website: "Visitar el sitio público",
     problem: {

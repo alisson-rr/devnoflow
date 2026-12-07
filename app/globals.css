@@ -1790,8 +1790,6 @@ button:focus-visible {
   min-height: 44px;
 }
 .project-facts {
-  display: grid;
-  gap: 10px;
   max-width: 56ch;
   margin: 0 0 12px;
   color: var(--muted);

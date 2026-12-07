@@ -82,6 +82,37 @@ for (const asset of [
 }
 const home = await (await fetch(base + "/")).text();
 const catalog = await (await fetch(base + "/projetos")).text();
+const homeProjects = ["avance-kids", "fixwear", "flowup", "agenda-magnetica", "nexo-erp", "abrint"];
+const catalogOnlyProjects = { licitai: "LicitAI", riosvist: "RiosVist", embrapa: "Embrapa" };
+const catalogProjects = [...homeProjects, ...Object.keys(catalogOnlyProjects)];
+const projectLabels = {
+  "pt-BR": { solves: "O que resolve", scope: "Escopo" },
+  en: { solves: "What it solves", scope: "Scope" },
+  es: { solves: "Qué resuelve", scope: "Alcance" },
+};
+
+function projectCards(html) {
+  return [...html.matchAll(/<article\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(([, id, content]) => ({ id, content }));
+}
+
+function assertProjectFacts(html, expected, language, url) {
+  const cards = projectCards(html);
+  assert.deepEqual(
+    cards.filter(({ content }) => content.includes('class="project-facts"')).map(({ id }) => id).sort(),
+    [...expected].sort(),
+    `${url}: projetos em destaque`,
+  );
+  assert.doesNotMatch(html, /<dt(?:\s[^>]*)?>\s*(?:Status|Estado|Situação)\s*<\/dt>/iu, `${url}: sem rótulo de situação comercial`);
+  for (const id of expected) {
+    const card = cards.find((entry) => entry.id === id)?.content ?? "";
+    const facts = card.match(/<dl class="project-facts">([\s\S]*?)<\/dl>/)?.[1] ?? "";
+    const label = id === "abrint" ? projectLabels[language].scope : projectLabels[language].solves;
+    assert.deepEqual([...facts.matchAll(/<dt>([^<]+)<\/dt>/g)].map(([, text]) => text), [label], `${url}: rótulo de ${id}`);
+    assert.equal((facts.match(/<dd(?:\s|>)/g) || []).length, 1, `${url}: uma descrição para ${id}`);
+  }
+}
+
 for (const asset of ["04-montagem-peca.png", "08-painel-costureiro.png", "mobile-triagem-comunicacao-v2.webp", "mobile-plano-apresentacao-v2.webp"]) {
   assert(home.includes(asset), `${asset}: tela do aplicativo na home`);
 }
@@ -89,29 +120,24 @@ assert(!home.includes("atual-home.webp"), "landing antiga da FixWear fora da hom
 assert(home.includes("Telas com dados de demonstração") && catalog.includes("Telas com dados de demonstração"), "legenda de demonstração");
 
 const approvedPortuguese = {
-  "avance-kids": ["triagem inteligente e plano de ensino por idade funcional, para famílias de crianças neurodivergentes.", "startup própria, em validação, buscando investimento."],
-  licitai: ["painel de gestão de usuários, planos e assinantes, com assistentes de IA para área jurídica e licitações (Lei 14.133).", "projeto entregue, cliente ainda não começou a usar."],
-  riosvist: ["gestão completa de vistorias imobiliárias, com divergências, fotos, relatórios e controle de equipe.", "em uso pela RiosVist Vistorias."],
-  flowup: ["CRM com formulários por etapas, funil e atendimento no WhatsApp.", "produto próprio, em desenvolvimento contínuo."],
-  "agenda-magnetica": ["IA de atendimento no WhatsApp que agenda, remarca e cancela, com memória do cliente, sem bot de menu.", "produto pronto, ainda sem usuários pagantes."],
-  "nexo-erp": ["vendas, estoque, emissão fiscal e financeiro no mesmo sistema.", "em uso, com clientes operando."],
-  fixwear: ["marketplace de costura, do pedido ao painel da costureira.", "em uso, ainda com poucos usuários."],
-  embrapa: ["formulários por etapas e indicadores socioambientais.", "projeto interno, dados não públicos."],
-  abrint: ["plataforma, aplicativo e backoffice do Abrint Global Congress, para 270 expositores, 30 mil visitantes e mais de 80h de conteúdo.", "projeto entregue e realizado."],
+  "avance-kids": "triagem inteligente e plano de ensino por idade funcional, para famílias de crianças neurodivergentes.",
+  licitai: "painel de gestão de usuários, planos e assinantes, com assistentes de IA para área jurídica e licitações (Lei 14.133).",
+  riosvist: "gestão completa de vistorias imobiliárias, com divergências, fotos, relatórios e controle de equipe.",
+  flowup: "CRM próprio com formulários por etapas, funil e atendimento no WhatsApp.",
+  "agenda-magnetica": "IA de atendimento no WhatsApp que agenda, remarca e cancela, com memória do cliente, sem bot de menu.",
+  "nexo-erp": "vendas, estoque, emissão fiscal e financeiro no mesmo sistema.",
+  fixwear: "marketplace de costura, do pedido ao painel da costureira.",
+  embrapa: "formulários por etapas e indicadores socioambientais.",
+  abrint: "plataforma, aplicativo e backoffice do Abrint Global Congress, para 270 expositores, 30 mil visitantes e mais de 80h de conteúdo.",
 };
-for (const [slug, facts] of Object.entries(approvedPortuguese)) {
-  const listing = slug === "licitai" ? catalog : home;
-  const card = listing.match(new RegExp(`<article[^>]*id="${slug}"[^>]*>[\\s\\S]*?</article>`))?.[0] ?? "";
-  assert(card.includes(`<dt>${slug === "abrint" ? "Escopo" : "O que resolve"}</dt>`), `${slug}: rótulo no card`);
-  assert(card.includes("<dt>Status</dt>"), `${slug}: rótulo de status`);
-  for (const text of facts) assert(card.includes(`<dd>${text}</dd>`), `${slug}: texto aprovado`);
-  if (["flowup", "agenda-magnetica", "nexo-erp", "embrapa"].includes(slug)) assert(!card.includes("<img"), `${slug}: card apenas com texto`);
+for (const [url, html] of [["/", home], ["/projetos", catalog]]) {
+  const cards = projectCards(html);
+  for (const slug of url === "/" ? homeProjects : catalogProjects) {
+    const card = cards.find(({ id }) => id === slug)?.content ?? "";
+    assert(card.includes(`<dd>${approvedPortuguese[slug]}</dd>`), `${url}: texto aprovado de ${slug}`);
+    if (["flowup", "agenda-magnetica", "nexo-erp", "embrapa"].includes(slug)) assert(!card.includes("<img"), `${url}: card de ${slug} apenas com texto`);
+  }
 }
-assert.equal(
-  (home.match(/class="project-card"/g) || []).length + (home.match(/<article class="fixwear-feature/g) || []).length,
-  8,
-  "8 projetos na home",
-);
 assert.equal(
   (catalog.match(/class="project-card"/g) || []).length,
   10,
@@ -122,13 +148,12 @@ const titles = [...catalog.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) =>
 );
 assert.equal(titles.length, 32, "32 entradas representadas");
 assert.equal(new Set(titles).size, titles.length, "catálogo sem duplicatas");
-assert(home.includes('id="fixwear"') && home.includes('id="avance-kids"'), "destaques no catálogo da home");
 assert(
   (home.match(/href="\/projetos"/g) || []).length >= 2,
   "catálogo na navegação e chamada da home",
 );
 console.log(
-  `OK: ${Object.keys(pages).length} rotas existentes, ${imageAssets.length} capturas, 32 entradas e textos aprovados na home.`,
+  `OK: ${Object.keys(pages).length} rotas existentes, ${imageAssets.length} capturas, 32 entradas e textos aprovados na home e no catálogo.`,
 );
 
 const avance = await (await fetch(base + "/projetos/avance-kids")).text();
@@ -150,6 +175,7 @@ const fixwear = await (await fetch(base + "/projetos/fixwear")).text();
 assert.equal((fixwear.match(/class="phone-preview"/g)||[]).length,6,"seis telas principais FixWear");
 assert(!fixwear.includes("atual-login.webp")&&!fixwear.includes("atual-perfis.webp"),"galeria antiga FixWear substituída");
 assert(fixwear.includes("O problema")&&fixwear.includes("A solução no produto"),"texto concreto do case FixWear");
+assert(fixwear.includes("Desenvolvi sozinho todo o aplicativo da FixWear, incluindo a interface e a lógica que conecta os clientes aos profissionais da costura."), "autoria da aplicação FixWear");
 assert(fixwear.includes("Telas com dados de demonstração"), "legenda das telas FixWear");
 console.log("OK: seis telas FixWear com legenda de demonstração.");
 
@@ -180,13 +206,14 @@ for (const [localeIndex, [language, localHome, projectIndex]] of regionalRoutes.
     if (pageIndex === 0) {
       for (const anchor of ["projetos", "servicos", "sobre", "parcerias", "contato"]) assert(html.includes(`id="${anchor}"`), `${url}: ${anchor}`);
       assert(html.includes('name="email"') && html.includes('name="message"'), `${url}: formulário`);
-      assert.equal((html.match(/class="project-facts"/g) || []).length, 8, `${url}: oito projetos com escopo e status`);
-      assert(!html.includes("LicitAI"), `${url}: LicitAI fora da home`);
+      assert.deepEqual(projectCards(html).map(({ id }) => id).sort(), [...homeProjects].sort(), `${url}: exatamente os seis cards aprovados`);
+      assertProjectFacts(html, homeProjects, lang, url);
+      for (const project of Object.values(catalogOnlyProjects)) assert(!html.includes(project), `${url}: ${project} fora da home`);
       for (const reviewer of ["Leonardo Canalli", "Patrick Felipe Catricala"]) assert(html.includes(reviewer), `${url}: avaliação de ${reviewer}`);
       const workana = html.match(/<ul[^>]+workana-reviews[^>]*>([\s\S]+?)<\/ul>/)?.[1] ?? "";
       assert.equal((workana.match(/5(?:<!--[^>]*-->)*\/5/g) || []).length, 2, `${url}: duas avaliações de 5/5`);
     }
-    if (pageIndex === 1) assert(html.includes('id="licitai"'), `${url}: LicitAI no catálogo`);
+    if (pageIndex === 1) assertProjectFacts(html, catalogProjects, lang, url);
   }
 }
 assert.equal((await fetch(base + "/en/proyectos")).status, 404, "rota espanhola fora do locale inglês");
