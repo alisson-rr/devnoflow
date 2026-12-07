@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { copy, type Locale } from "@/lib/portfolio-copy";
 import { sitePath } from "@/lib/site";
-import { Contact, Footer, Header, PhonePreview, Screen } from "./Portfolio";
-import { resultPlaceholder } from "./project-data";
+import { Contact, Footer, Header, PhonePreview } from "./Portfolio";
 
 const galleryImages = [
   "01-inicio-cliente.png",
@@ -19,7 +18,6 @@ const content = {
     eyebrow: "Projeto em destaque · Full Stack",
     intro: ["Pedir, executar e acompanhar", "serviços de costura em uma plataforma."],
     tags: ["Produto digital", "Jornada do cliente", "Operação do profissional"],
-    coverAlt: "Página pública da FixWear apresentando ajustes, consertos e customização de roupas",
     contextTitle: ["Da peça escolhida", "ao serviço acompanhado."],
     context: [
       "A FixWear conecta quem precisa ajustar, consertar ou customizar uma roupa a profissionais da costura. O cliente encontra profissionais próximos, monta o pedido e acompanha as etapas do serviço. O profissional recebe os pedidos e organiza a execução, a agenda e as informações financeiras.",
@@ -46,13 +44,11 @@ const content = {
       { title: "Financeiro do profissional", caption: "Saldo disponível, valores a receber e área de resgates em uma visão própria." },
     ],
     sampleData: "da FixWear, com dados fictícios",
-    note: "Capturas atuais do aplicativo em uma apresentação local com nomes, pedidos, endereços e valores fictícios. Os números das telas servem como exemplos de interface.",
   },
   en: {
     eyebrow: "Featured project · Full Stack",
     intro: ["Request, carry out, and track", "tailoring services on one platform."],
     tags: ["Digital product", "Customer journey", "Tailor operations"],
-    coverAlt: "FixWear public website featuring clothing alterations, repairs, and customization",
     contextTitle: ["From choosing a garment", "to tracking the service."],
     context: [
       "FixWear connects people who need clothing altered, repaired, or customized with tailoring professionals. Customers find nearby providers, create an order, and follow each service stage. Tailors receive orders and organize their work, schedule, and finances.",
@@ -79,13 +75,11 @@ const content = {
       { title: "Tailor finances", caption: "Available balance, pending payments, and withdrawals in a dedicated view." },
     ],
     sampleData: "in FixWear, with fictional data",
-    note: "Current app screens from a local demo with fictional names, orders, addresses, and amounts. The numbers illustrate what the screens display.",
   },
   es: {
     eyebrow: "Proyecto destacado · Full Stack",
     intro: ["Solicitar, realizar y seguir", "servicios de costura en una plataforma."],
     tags: ["Producto digital", "Experiencia del cliente", "Gestión del trabajo de costura"],
-    coverAlt: "Sitio público de FixWear con servicios de ajustes, arreglos y personalización de ropa",
     contextTitle: ["Desde la elección de la prenda", "hasta el seguimiento del servicio."],
     context: [
       "FixWear conecta a quienes necesitan ajustar, reparar o personalizar una prenda con profesionales de la costura. El cliente encuentra profesionales cercanos, arma el pedido y sigue las etapas del servicio. El profesional recibe los pedidos y organiza su ejecución, agenda e información financiera.",
@@ -112,7 +106,6 @@ const content = {
       { title: "Finanzas del profesional", caption: "Saldo disponible, cobros pendientes y retiros en una sección propia." },
     ],
     sampleData: "en FixWear, con datos ficticios",
-    note: "Capturas actuales de la aplicación en una demostración local con nombres, pedidos, direcciones e importes ficticios. Las cifras ilustran lo que aparece en pantalla.",
   },
 };
 
@@ -135,14 +128,10 @@ export default function FixwearCase({ locale = "pt" }: { locale?: Locale }) {
               {labels.tags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
           </div>
-          <div className="case-cover">
-            <Screen src="/assets/Fixwear/atual-home.webp" alt={labels.coverAlt} priority />
-          </div>
           <div className="case-context">
             <h2>{labels.contextTitle[0]}<br />{labels.contextTitle[1]}</h2>
             <div>
               {labels.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <p className="result-placeholder">{resultPlaceholder[locale]}</p>
               <a className="text-link" href="https://fixwear.com.br" target="_blank" rel="noopener noreferrer">
                 {labels.website} <ArrowUpRight size={17} aria-hidden="true" />
               </a>
@@ -181,7 +170,7 @@ export default function FixwearCase({ locale = "pt" }: { locale?: Locale }) {
           </section>
           <div className="case-note">
             <span className="status-dot" aria-hidden="true" />
-            <p>{labels.note}</p>
+            <p>{copy[locale].hero.demoData}</p>
           </div>
         </section>
         <Contact locale={locale} />

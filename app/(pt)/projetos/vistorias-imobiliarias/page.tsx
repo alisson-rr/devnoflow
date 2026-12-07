@@ -13,12 +13,6 @@ export default function VistoriasImobiliariasPage() {
     <ProjetoLayout
       projectSlug="riosvist"
       title="RiosVist"
-      image={{
-        src: "/assets/covers/riosvist.svg",
-        alt: "Composição do RiosVist com registro de divergências fictícias",
-        artwork: true,
-        presentation: true,
-      }}
       subtitle="Organização, padronização e controle de laudos"
       intro={[
         "Sistema voltado ao registro de vistorias imobiliárias, com informações organizadas por ambiente e item vistoriado.",

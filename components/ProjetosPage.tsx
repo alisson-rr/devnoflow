@@ -8,7 +8,6 @@ import {
   Contact,
   Footer,
   Header,
-  PresentationNote,
 } from "./Portfolio";
 import { AvanceHighlight, ProjectCards } from "./ProjectHighlights";
 
@@ -56,10 +55,6 @@ const categories: {
         text: "Aplicação do paciente com cadastro, acesso, seleção de plano, consultas agendadas, perfil e histórico de pagamentos.",
         href: "/projetos/medbra",
         type: "Telemedicina",
-        image: "/assets/covers/medbra-art.png",
-        imageAlt:
-          "Arte de apresentação da Medbrá com telas mobile em perspectiva sobre fundo azul-escuro",
-        imageKind: "medbra",
       },
       {
         name: "Finscale | Portal interno",
@@ -198,7 +193,6 @@ export default function ProjetosPageContent({ locale = "pt" }: { locale?: Locale
           </div>
           <AvanceHighlight locale={locale} />
           <ProjectCards locale={locale} includeSecondary />
-          <PresentationNote locale={locale} />
           {categories.map((category) => (
             <section key={category.label}>
               <div className="experience-heading">

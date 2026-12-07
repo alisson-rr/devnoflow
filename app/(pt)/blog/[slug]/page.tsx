@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "markdown-to-jsx";
 import { ArrowLeft } from "lucide-react";
-import { blogCoverSize, blogFeedPath, getPost, getPostBody, getPosts, postCover, postDate } from "@/lib/blog";
+import { blogFeedPath, getPost, getPostBody, getPosts, postDate } from "@/lib/blog";
 import styles from "../blog.module.css";
 
 type Props = { params: { slug: string } };
@@ -33,7 +32,6 @@ export function generateMetadata({ params }: Props): Metadata {
       publishedTime: post.date,
       authors: ["Alisson Rosa"],
       tags: post.tags,
-      images: [{ url: postCover(post.slug), ...blogCoverSize, alt: post.coverAlt }],
     },
   };
 }
@@ -54,7 +52,6 @@ export default function BlogPostPage({ params }: Props) {
             {post.tags.map((tag) => <li key={tag}><Link href={{ pathname: "/blog", query: { tag } }}>{tag}</Link></li>)}
           </ul>
         </header>
-        <Image className={styles.cover} src={postCover(post.slug)} alt={post.coverAlt} {...blogCoverSize} sizes="(max-width: 850px) calc(100vw - 40px), 820px" priority />
         <div className={styles.prose}>
           <Markdown options={{ disableParsingRawHTML: true }}>{getPostBody(post.slug)}</Markdown>
         </div>

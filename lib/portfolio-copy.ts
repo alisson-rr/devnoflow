@@ -83,6 +83,9 @@ export const copy = {
     },
     projects: {
       title: "Projetos",
+      solves: "O que resolve",
+      scope: "Escopo",
+      status: "Status",
       intro: "Veja o que cada aplicação resolve e quais fluxos ela coloca em funcionamento.",
       all: "Todos os projetos",
       back: "Voltar aos projetos",
@@ -178,6 +181,9 @@ export const copy = {
     },
     projects: {
       title: "Projects",
+      solves: "What it solves",
+      scope: "Scope",
+      status: "Status",
       intro: "See what each application helps people do and the workflows it supports.",
       all: "All projects",
       back: "Back to projects",
@@ -273,6 +279,9 @@ export const copy = {
     },
     projects: {
       title: "Proyectos",
+      solves: "Qué resuelve",
+      scope: "Alcance",
+      status: "Estado",
       intro: "Conoce qué resuelve cada aplicación y qué tareas permite realizar.",
       all: "Todos los proyectos",
       back: "Volver a los proyectos",

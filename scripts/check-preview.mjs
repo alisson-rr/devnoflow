@@ -17,14 +17,12 @@ const pages = {
   "/projetos/gestao-esportiva": "gestão esportiva",
   "/projetos/automacao-whatsapp": "WhatsApp",
 };
-const presentationImages = {
-  "/projetos/licitai": "licitai.svg",
-  "/projetos/iconico": "iconico.svg",
-  "/projetos/embrapa": "embrapa.svg",
-  "/projetos/vistorias-imobiliarias": "riosvist.svg",
-  "/projetos/agenda-magnetica": "agenda-magnetica.svg",
-  "/projetos/flowup": "flowup.svg",
-};
+const retiredArtwork = [
+  "AvanceKids/capa-artistica-v1.png",
+  ...["agenda-magnetica.svg", "artbe.png", "embrapa.svg", "flowup.svg", "iconico.svg", "licitai.svg", "medbra-art.png", "riosvist.svg"].map((name) => `covers/${name}`),
+  ...["automacao-com-ia-no-whatsapp", "painel-administrativo-economia-de-tempo", "sistema-sob-medida-ou-planilha"].map((slug) => `blog/${slug}.webp`),
+];
+const placeholderPattern = /\[(?:ADICIONAR (?:RESULTADO|ESCOPO DO PROJETO)|ADD (?:MEASURED RESULT|PROJECT SCOPE)|AÑADIR (?:RESULTADO MEDIDO|ALCANCE DEL PROYECTO))\]/i;
 const caseSlugs = Object.keys(pages).filter((route) => route.startsWith("/projetos/")).map((route) => route.split("/").at(-1));
 for (const [route, expected] of Object.entries(pages)) {
   const response = await fetch(base + route);
@@ -44,31 +42,15 @@ for (const [route, expected] of Object.entries(pages)) {
     !html.includes("\uFFFD"),
     `${route}: sem texto com codificação quebrada`,
   );
-  if (presentationImages[route]) {
-    assert(html.includes(presentationImages[route]), `${route}: imagem de apresentação atual`);
-    assert(html.includes("dados fictícios"), `${route}: nota de apresentação`);
-  }
   console.log(`OK ${route}`);
 }
 const imageAssets = [
-  "Fixwear/atual-home.webp",
-  "Fixwear/atual-login.webp",
-  "Fixwear/atual-perfis.webp",
-  "portfolio/embrapa-apresentacao-v2.webp",
-  "portfolio/riosvist-apresentacao-v2.webp",
   "portfolio/artbe.webp",
-  "AvanceKids/site-desktop.webp",
   "AvanceKids/mobile-criancas-foto-v2.webp",
   "AvanceKids/mobile-plano-apresentacao-v2.webp",
   "AvanceKids/mobile-cadastro-crianca-v2.webp",
   "AvanceKids/mobile-perguntas-iniciais-v2.webp",
   "AvanceKids/mobile-triagem-comunicacao-v2.webp",
-  "portfolio/flowup-form-apresentacao-v2.webp",
-  "portfolio/flowup-workflow-apresentacao-v2.webp",
-  "portfolio/agenda-magnetica-apresentacao-v2.webp",
-  "portfolio/licitai-apresentacao-v2.webp",
-  "portfolio/iconico-apresentacao-v2.webp",
-  "covers/medbra-art.png",
   "Fixwear/app-atual/01-inicio-cliente.png",
   "Fixwear/app-atual/04-montagem-peca.png",
   "Fixwear/app-atual/07-acompanhamento-pedido.png",
@@ -76,8 +58,6 @@ const imageAssets = [
   "Fixwear/app-atual/09-agenda-costureiro.png",
   "Fixwear/app-atual/10-financeiro-costureiro.png",
   "portfolio/southsea.webp",
-  "AvanceKids/capa-artistica-v1.png",
-  ...["flowup.svg", "agenda-magnetica.svg", "licitai.svg", "embrapa.svg", "riosvist.svg", "iconico.svg", "artbe.png"].map((name) => "covers/" + name),
 ];
 for (const asset of imageAssets) {
   const response = await fetch(base + "/assets/" + asset);
@@ -91,6 +71,7 @@ for (const asset of [
   "Embrapa/embrapa3.png",
   "AgendaM/1.png",
   "AgendaM/2.png",
+  ...retiredArtwork,
 ]) {
   const response = await fetch(base + "/assets/" + asset);
   assert.equal(
@@ -101,19 +82,30 @@ for (const asset of [
 }
 const home = await (await fetch(base + "/")).text();
 const catalog = await (await fetch(base + "/projetos")).text();
-for (const asset of [
-  "flowup-workflow-apresentacao-v2.webp", "agenda-magnetica-apresentacao-v2.webp",
-  "licitai-apresentacao-v2.webp", "embrapa-apresentacao-v2.webp",
-  "riosvist-apresentacao-v2.webp",
-]) {
-  assert(catalog.includes(asset), `${asset}: imagem no catálogo`);
-  assert(!home.includes(asset), `${asset}: miniatura fora da home`);
-}
 for (const asset of ["04-montagem-peca.png", "08-painel-costureiro.png", "mobile-triagem-comunicacao-v2.webp", "mobile-plano-apresentacao-v2.webp"]) {
   assert(home.includes(asset), `${asset}: tela do aplicativo na home`);
 }
 assert(!home.includes("atual-home.webp"), "landing antiga da FixWear fora da home");
-assert(home.includes("dados de demonstração") && catalog.includes("dados fictícios"), "notas de apresentação");
+assert(home.includes("Telas com dados de demonstração") && catalog.includes("Telas com dados de demonstração"), "legenda de demonstração");
+
+const approvedPortuguese = {
+  "avance-kids": ["triagem inteligente e plano de ensino por idade funcional, para famílias de crianças neurodivergentes.", "startup própria, em validação, buscando investimento."],
+  licitai: ["painel de gestão de usuários, planos e assinantes, com assistentes de IA para área jurídica e licitações (Lei 14.133).", "projeto entregue, cliente ainda não começou a usar."],
+  riosvist: ["gestão completa de vistorias imobiliárias, com divergências, fotos, relatórios e controle de equipe.", "em uso pela RiosVist Vistorias."],
+  flowup: ["CRM com formulários por etapas, funil e atendimento no WhatsApp.", "produto próprio, em desenvolvimento contínuo."],
+  "agenda-magnetica": ["IA de atendimento no WhatsApp que agenda, remarca e cancela, com memória do cliente, sem bot de menu.", "produto pronto, ainda sem usuários pagantes."],
+  "nexo-erp": ["vendas, estoque, emissão fiscal e financeiro no mesmo sistema.", "em uso, com clientes operando."],
+  fixwear: ["marketplace de costura, do pedido ao painel da costureira.", "em uso, ainda com poucos usuários."],
+  embrapa: ["formulários por etapas e indicadores socioambientais.", "projeto interno, dados não públicos."],
+  abrint: ["plataforma, aplicativo e backoffice do Abrint Global Congress, para 270 expositores, 30 mil visitantes e mais de 80h de conteúdo.", "projeto entregue e realizado."],
+};
+for (const [slug, facts] of Object.entries(approvedPortuguese)) {
+  const card = home.match(new RegExp(`<article[^>]*id="${slug}"[^>]*>[\\s\\S]*?</article>`))?.[0] ?? "";
+  assert(card.includes(`<dt>${slug === "abrint" ? "Escopo" : "O que resolve"}</dt>`), `${slug}: rótulo na home`);
+  assert(card.includes("<dt>Status</dt>"), `${slug}: rótulo de status`);
+  for (const text of facts) assert(card.includes(`<dd>${text}</dd>`), `${slug}: texto aprovado`);
+  if (["flowup", "agenda-magnetica", "nexo-erp", "embrapa"].includes(slug)) assert(!card.includes("<img"), `${slug}: card apenas com texto`);
+}
 assert.equal(
   (home.match(/class="project-card"/g) || []).length + (home.match(/<article class="fixwear-feature/g) || []).length,
   9,
@@ -135,24 +127,18 @@ assert(
   "catálogo na navegação e chamada da home",
 );
 console.log(
-  `OK: ${Object.keys(pages).length} rotas existentes, ${imageAssets.length} imagens, 32 entradas sem duplicatas e 5 prints fora da pasta pública.`,
+  `OK: ${Object.keys(pages).length} rotas existentes, ${imageAssets.length} capturas, 32 entradas e textos aprovados na home.`,
 );
 
 const avance = await (await fetch(base + "/projetos/avance-kids")).text();
 assert.equal((avance.match(/class="phone-preview"/g) || []).length, 5, "5 telas completas do app no case");
-assert(avance.includes("retrato sintético"), "origem do retrato informada");
-
-assert(avance.includes("capa-artistica-v1.png"), "arte Avance preservada no case");
+assert(avance.includes("Telas com dados de demonstração"), "legenda das telas do Avance Kids");
 for (const html of [home, catalog, avance]) {
   assert(!html.includes("ClinicFlow"), "nome correto da Agenda Magnética");
 }
-for (const [route, asset] of Object.entries({"/projetos/artbe":"artbe.png", "/projetos/medbra":"medbra-art.png"})) {
-  const html = await (await fetch(base + route)).text();
-  assert(html.includes(asset), `${route}: capa local integrada`);
-  assert(catalog.includes(asset), `${route}: capa no catálogo`);
-}
-assert(!avance.includes('site-desktop.webp'), "capa antiga da landing substituída pela arte");
-console.log("OK: arte Avance integrada e 5 telas completas preservadas.");
+const artbe = await (await fetch(base + "/projetos/artbe")).text();
+assert(artbe.includes("artbe.webp") && catalog.includes("artbe.webp"), "captura da loja Artbe");
+console.log("OK: captura Artbe e 5 telas do Avance Kids preservadas.");
 
 for (const html of [home, catalog]) {
   assert(!/flowlife|flow life/i.test(html), "FlowLife fora da apresentação pública");
@@ -163,8 +149,8 @@ const fixwear = await (await fetch(base + "/projetos/fixwear")).text();
 assert.equal((fixwear.match(/class="phone-preview"/g)||[]).length,6,"seis telas principais FixWear");
 assert(!fixwear.includes("atual-login.webp")&&!fixwear.includes("atual-perfis.webp"),"galeria antiga FixWear substituída");
 assert(fixwear.includes("O problema")&&fixwear.includes("A solução no produto"),"texto concreto do case FixWear");
-assert(fixwear.includes("valores fictícios"),"exemplos FixWear identificados");
-console.log("OK: seis telas FixWear, Medbrá e remoções solicitadas.");
+assert(fixwear.includes("Telas com dados de demonstração"), "legenda das telas FixWear");
+console.log("OK: seis telas FixWear com legenda de demonstração.");
 
 const official = "https://devnoflow.vercel.app";
 const canonicalUrl = (path) => official + (path === "/" ? "" : path);
@@ -188,9 +174,12 @@ for (const [localeIndex, [language, localHome, projectIndex]] of regionalRoutes.
     }
     assert(!/vibe code|bubble|flutterflow/i.test(html), `${url}: posicionamento`);
     assert(!/github\.com\/alisson-rr/i.test(html), `${url}: sem link do GitHub`);
+    assert(!placeholderPattern.test(html), `${url}: sem placeholders de resultado ou escopo`);
+    for (const asset of retiredArtwork) assert(!html.includes(asset), `${url}: arte retirada ${asset}`);
     if (pageIndex === 0) {
       for (const anchor of ["projetos", "servicos", "sobre", "parcerias", "contato"]) assert(html.includes(`id="${anchor}"`), `${url}: ${anchor}`);
       assert(html.includes('name="email"') && html.includes('name="message"'), `${url}: formulário`);
+      assert.equal((html.match(/class="project-facts"/g) || []).length, 9, `${url}: nove projetos com escopo e status`);
       for (const reviewer of ["Leonardo Canalli", "Patrick Felipe Catricala"]) assert(html.includes(reviewer), `${url}: avaliação de ${reviewer}`);
       const workana = html.match(/<ul[^>]+workana-reviews[^>]*>([\s\S]+?)<\/ul>/)?.[1] ?? "";
       assert.equal((workana.match(/5(?:<!--[^>]*-->)*\/5/g) || []).length, 2, `${url}: duas avaliações de 5/5`);
@@ -203,6 +192,7 @@ console.log("OK: 3 homepages, 3 catálogos e 36 cases, com idioma e metadados po
 const posts = ["automacao-com-ia-no-whatsapp", "sistema-sob-medida-ou-planilha", "painel-administrativo-economia-de-tempo"];
 const blog = await (await fetch(base + "/blog")).text();
 assert(blog.includes('type="application/rss+xml"') && blog.includes("/blog/rss.xml"), "descoberta do RSS");
+assert(!/<img\b|property="og:image"/.test(blog), "lista do blog sem capa");
 for (const slug of posts) {
   assert(blog.includes(`href="/blog/${slug}"`), `${slug}: listado no blog`);
   const response = await fetch(`${base}/blog/${slug}`);
@@ -211,7 +201,8 @@ for (const slug of posts) {
   assert(html.includes('property="og:type" content="article"'), `${slug}: Open Graph`);
   assert(html.includes(`rel="canonical" href="${official}/blog/${slug}"`), `${slug}: canonical`);
   assert(html.includes('href="/#contato"'), `${slug}: CTA`);
-  assert(html.includes(`${slug}.webp`) && html.includes("<time dateTime="), `${slug}: capa e data`);
+  assert(html.includes("<time dateTime="), `${slug}: data preservada`);
+  assert(!/<img\b|property="og:image"/.test(html), `${slug}: sem capa`);
 }
 for (const query of ["q=automacao", "tag=WhatsApp"]) {
   const matches = await (await fetch(`${base}/blog?${query}`)).text();

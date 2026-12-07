@@ -14,12 +14,6 @@ export default function LicitaiPage() {
       projectSlug="licitai"
       title="LicitAI"
       subtitle="Interface administrativa para assinantes e pagamentos"
-      image={{
-        src: "/assets/covers/licitai.svg",
-        alt: "Composição do LicitAI com painel administrativo e assinantes fictícios",
-        artwork: true,
-        presentation: true,
-      }}
       intro={[
         "Este recorte da LicitAI apresenta a área administrativa, com uma visão inicial de indicadores e acesso às rotinas de assinantes e pagamentos.",
         "Minha atuação neste recorte envolve a organização do painel e da navegação entre essas áreas.",

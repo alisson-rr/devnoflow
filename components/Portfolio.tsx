@@ -78,10 +78,6 @@ export function Contact({ locale = "pt", showForm = false }: { locale?: Locale; 
   );
 }
 
-export function PresentationNote({ locale = "pt" }: { locale?: Locale }) {
-  return <p className="disclosure">{copy[locale].projects.imageNote}</p>;
-}
-
 export function Screen({
   src,
   alt,
@@ -111,29 +107,6 @@ export function Screen({
           priority={priority}
         />
       </div>
-    </div>
-  );
-}
-
-export function Artwork({
-  src,
-  alt,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-}) {
-  return (
-    <div className="artwork">
-      <Image
-        src={src}
-        alt={alt}
-        width={1536}
-        height={1024}
-        sizes="(max-width: 760px) 92vw, 80vw"
-        priority={priority}
-      />
     </div>
   );
 }

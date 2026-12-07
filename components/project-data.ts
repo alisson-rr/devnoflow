@@ -1,9 +1,8 @@
 import type { Locale } from "@/lib/portfolio-copy";
 
 type ProjectCopy = {
-  category: string;
   summary: string;
-  alt?: string;
+  status: string;
 };
 
 type ProjectHighlight = {
@@ -11,15 +10,8 @@ type ProjectHighlight = {
   name: string;
   href?: string;
   website?: string;
-  image?: { src: string; width: number; height: number };
   copy: Record<Locale, ProjectCopy>;
 };
-
-export const resultPlaceholder = {
-  pt: "[ADICIONAR RESULTADO]",
-  en: "[ADD MEASURED RESULT]",
-  es: "[AÑADIR RESULTADO MEDIDO]",
-} satisfies Record<Locale, string>;
 
 export type ProjectScreen = { src: string; width: number; height: number; alt: Record<Locale, string> };
 
@@ -77,19 +69,16 @@ export const projectHighlights: ProjectHighlight[] = [
     website: "https://avancekids.com",
     copy: {
       pt: {
-        category: "Aplicativo e painel administrativo",
-        summary: "App baseado em princípios da Terapia ABA que reúne triagem inteligente, checklist adaptativo em cinco áreas (Comunicação, Social, Cognitiva, Motora e Funcional) e plano de ensino por idade funcional. Uma conta pode acompanhar várias crianças.",
-        alt: "Página de apresentação do Avance Kids em um navegador desktop",
+        summary: "triagem inteligente e plano de ensino por idade funcional, para famílias de crianças neurodivergentes.",
+        status: "startup própria, em validação, buscando investimento.",
       },
       en: {
-        category: "Mobile app and admin dashboard",
-        summary: "Built around Applied Behavior Analysis (ABA) principles, the app combines smart screening, an adaptive checklist across five areas (communication, social, cognitive, motor, and functional skills), and a learning plan based on functional age. One account can track multiple children.",
-        alt: "Avance Kids product website in a desktop browser",
+        summary: "smart screening and a learning plan based on functional age, for families of neurodivergent children.",
+        status: "my own startup, validating the product and seeking investment.",
       },
       es: {
-        category: "Aplicación móvil y panel administrativo",
-        summary: "App basada en los principios del análisis aplicado de la conducta (ABA), con evaluación inicial inteligente, una lista de verificación adaptativa en cinco áreas (comunicación, social, cognitiva, motora y funcional) y un plan de enseñanza según la edad funcional. Una cuenta permite acompañar a varios niños.",
-        alt: "Sitio de presentación de Avance Kids en un navegador de escritorio",
+        summary: "detección inicial inteligente y plan de enseñanza según la edad funcional, para familias de niños neurodivergentes.",
+        status: "startup propia, en validación y en busca de inversión.",
       },
     },
   },
@@ -97,26 +86,18 @@ export const projectHighlights: ProjectHighlight[] = [
     slug: "licitai",
     name: "LicitAI",
     href: "/projetos/licitai",
-    image: {
-      src: "/assets/portfolio/licitai-apresentacao-v2.webp",
-      width: 1455,
-      height: 1081,
-    },
     copy: {
       pt: {
-        category: "Painel administrativo",
-        summary: "A equipe pode consultar assinantes, pagamentos e indicadores de recebimentos da plataforma em uma única área administrativa.",
-        alt: "Painel da LicitAI com indicadores e assinantes fictícios",
+        summary: "painel de gestão de usuários, planos e assinantes, com assistentes de IA para área jurídica e licitações (Lei 14.133).",
+        status: "projeto entregue, cliente ainda não começou a usar.",
       },
       en: {
-        category: "Admin dashboard",
-        summary: "The team can check subscribers, payments, and revenue indicators in one admin area.",
-        alt: "LicitAI admin dashboard with sample metrics and subscribers",
+        summary: "dashboard for managing users, plans, and subscribers, with AI assistants for legal work and public procurement (Brazilian Law 14.133).",
+        status: "project delivered, and the client hasn’t started using it yet.",
       },
       es: {
-        category: "Panel administrativo",
-        summary: "El equipo puede consultar suscriptores, pagos e indicadores de ingresos en una sola área administrativa.",
-        alt: "Panel de LicitAI con indicadores y suscriptores de ejemplo",
+        summary: "panel de gestión de usuarios, planes y suscriptores, con asistentes de IA para el área jurídica y las licitaciones (Ley brasileña 14.133).",
+        status: "proyecto entregado, el cliente aún no ha empezado a usarlo.",
       },
     },
   },
@@ -124,98 +105,77 @@ export const projectHighlights: ProjectHighlight[] = [
     slug: "riosvist",
     name: "RiosVist",
     href: "/projetos/vistorias-imobiliarias",
-    image: {
-      src: "/assets/portfolio/riosvist-apresentacao-v2.webp",
-      width: 1590,
-      height: 989,
-    },
     copy: {
       pt: {
-        category: "Gestão de vistorias imobiliárias",
-        summary: "Quem faz a vistoria pode registrar condições e divergências por ambiente e item, deixando os dados organizados para o laudo.",
-        alt: "RiosVist com o registro de divergências fictícias de uma vistoria",
+        summary: "gestão completa de vistorias imobiliárias, com divergências, fotos, relatórios e controle de equipe.",
+        status: "em uso pela RiosVist Vistorias.",
       },
       en: {
-        category: "Property inspection management",
-        summary: "Inspectors can log conditions and discrepancies by room and item, keeping the records organized for the inspection report.",
-        alt: "RiosVist with sample discrepancies from a property inspection",
+        summary: "end-to-end property inspection management, including discrepancies, photos, reports, and team management.",
+        status: "in use at RiosVist Vistorias.",
       },
       es: {
-        category: "Gestión de inspecciones inmobiliarias",
-        summary: "El inspector puede registrar el estado y las discrepancias por espacio y elemento, con los datos organizados para el informe.",
-        alt: "RiosVist con discrepancias de ejemplo en una inspección inmobiliaria",
+        summary: "gestión integral de inspecciones inmobiliarias, con discrepancias, fotos, informes y gestión del equipo.",
+        status: "en uso en RiosVist Vistorias.",
       },
     },
   },
+  // FALTA PRINT REAL — Alisson vai enviar
   {
     slug: "flowup",
     name: "FlowUp",
     href: "/projetos/flowup",
-    image: {
-      src: "/assets/portfolio/flowup-workflow-apresentacao-v2.webp",
-      width: 1480,
-      height: 1063,
-    },
     copy: {
       pt: {
-        category: "SaaS e automação comercial",
-        summary: "A equipe configura formulários por etapas e define o que acontece depois de cada resposta, da atualização do funil ao contato pelo WhatsApp.",
-        alt: "Editor de automações do FlowUp com condições e ações de exemplo",
+        summary: "CRM com formulários por etapas, funil e atendimento no WhatsApp.",
+        status: "produto próprio, em desenvolvimento contínuo.",
       },
       en: {
-        category: "SaaS and sales automation",
-        summary: "Teams can build multi-step forms and decide what each answer triggers, from updating a pipeline stage to following up on WhatsApp.",
-        alt: "FlowUp workflow editor with sample conditions and actions",
+        summary: "CRM with multi-step forms, a sales pipeline, and WhatsApp support.",
+        status: "my own product, in active development.",
       },
       es: {
-        category: "SaaS y automatización comercial",
-        summary: "El equipo puede crear formularios por etapas y definir qué sucede después de cada respuesta, desde actualizar el embudo hasta contactar por WhatsApp.",
-        alt: "Editor de automatizaciones de FlowUp con condiciones y acciones de ejemplo",
+        summary: "CRM con formularios por etapas, embudo y atención por WhatsApp.",
+        status: "producto propio, en desarrollo continuo.",
       },
     },
   },
+  // FALTA PRINT REAL — Alisson vai enviar
   {
     slug: "agenda-magnetica",
     name: "Agenda Magnética",
     href: "/projetos/agenda-magnetica",
-    image: {
-      src: "/assets/portfolio/agenda-magnetica-apresentacao-v2.webp",
-      width: 1634,
-      height: 963,
-    },
     copy: {
       pt: {
-        category: "Gestão de atendimento",
-        summary: "A agenda, os cadastros e o financeiro ficam conectados para a equipe acompanhar os atendimentos e a rotina da clínica.",
-        alt: "Agenda Magnética com calendário semanal e informações de gestão",
+        summary: "IA de atendimento no WhatsApp que agenda, remarca e cancela, com memória do cliente, sem bot de menu.",
+        status: "produto pronto, ainda sem usuários pagantes.",
       },
       en: {
-        category: "Appointment management",
-        summary: "Scheduling, records, and finances stay connected so clinic staff can follow appointments and manage their daily work.",
-        alt: "Agenda Magnética with a weekly calendar and management information",
+        summary: "an AI assistant on WhatsApp that books, reschedules, and cancels appointments, remembering customer context in free-form conversations.",
+        status: "product ready, with no paying users yet.",
       },
       es: {
-        category: "Gestión de citas",
-        summary: "La agenda, los registros y las finanzas quedan conectados para que el equipo pueda seguir las citas y gestionar la operación de la clínica.",
-        alt: "Agenda Magnética con calendario semanal e información de gestión",
+        summary: "asistente de IA por WhatsApp que agenda, reprograma y cancela citas, con memoria del cliente y sin un bot de menú.",
+        status: "producto listo, aún sin usuarios de pago.",
       },
     },
   },
+  // FALTA PRINT REAL — Alisson vai enviar
   {
     slug: "nexo-erp",
     name: "Nexo ERP",
     copy: {
       pt: {
-        category: "ERP e gestão comercial",
-        summary: "Vendas, estoque, emissão fiscal e financeiro ficam no mesmo sistema. Na área administrativa, a equipe pode acompanhar os recebimentos vinculados às vendas.",
+        summary: "vendas, estoque, emissão fiscal e financeiro no mesmo sistema.",
+        status: "em uso, com clientes operando.",
       },
       en: {
-        category: "ERP and retail operations",
-        summary: "Sales, inventory, tax documents, and finances are handled in one system. The back office can track payments linked to sales.",
+        summary: "sales, inventory, tax document issuance, and finance in one system.",
+        status: "in active use by clients.",
       },
       es: {
-        category: "ERP y gestión comercial",
-        summary: "Las ventas, el inventario, la facturación fiscal y las finanzas se gestionan en el mismo sistema. El equipo administrativo puede seguir los cobros asociados a las ventas.",
+        summary: "ventas, inventario, facturación fiscal y finanzas en un mismo sistema.",
+        status: "en uso, con clientes operando.",
       },
     },
   },
@@ -225,43 +185,36 @@ export const projectHighlights: ProjectHighlight[] = [
     href: "/projetos/fixwear",
     copy: {
       pt: {
-        category: "Marketplace de costura",
-        summary: "Clientes montam, pagam e acompanham o pedido. Profissionais organizam os serviços, a agenda e os recebimentos no mesmo aplicativo.",
+        summary: "marketplace de costura, do pedido ao painel da costureira.",
+        status: "em uso, ainda com poucos usuários.",
       },
       en: {
-        category: "Tailoring services marketplace",
-        summary: "Customers can build, pay for, and track an order. Tailors manage their jobs, schedules, and incoming payments in the same app.",
+        summary: "a tailoring marketplace, from placing an order to the tailor’s dashboard.",
+        status: "in use, with a small user base so far.",
       },
       es: {
-        category: "Marketplace de servicios de costura",
-        summary: "Los clientes pueden armar, pagar y seguir su pedido. Los profesionales gestionan los trabajos, la agenda y los cobros en la misma aplicación.",
+        summary: "marketplace de costura, desde el pedido hasta el panel del profesional.",
+        status: "en uso, todavía con pocos usuarios.",
       },
     },
   },
+  // FALTA PRINT REAL — Alisson vai enviar
   {
     slug: "embrapa",
     name: "Embrapa",
     href: "/projetos/embrapa",
-    image: {
-      src: "/assets/portfolio/embrapa-apresentacao-v2.webp",
-      width: 1533,
-      height: 1026,
-    },
     copy: {
       pt: {
-        category: "Coleta de dados e indicadores",
-        summary: "Formulários por etapas estruturam a coleta e mantêm os dados organizados para consulta de indicadores socioambientais.",
-        alt: "Formulário de indicadores socioambientais com dados fictícios",
+        summary: "formulários por etapas e indicadores socioambientais.",
+        status: "projeto interno, dados não públicos.",
       },
       en: {
-        category: "Data collection and reporting",
-        summary: "Multi-step forms structure data collection and keep the records organized for reviewing social and environmental indicators.",
-        alt: "Social and environmental indicators form with sample data",
+        summary: "multi-step forms and social and environmental indicators.",
+        status: "internal project with non-public data.",
       },
       es: {
-        category: "Recopilación de datos e indicadores",
-        summary: "Los formularios por etapas estructuran la recopilación y mantienen los datos listos para consultar los indicadores socioambientales.",
-        alt: "Formulario de indicadores socioambientales con datos ficticios",
+        summary: "formularios por etapas e indicadores socioambientales.",
+        status: "proyecto interno con datos no públicos.",
       },
     },
   },
@@ -269,9 +222,18 @@ export const projectHighlights: ProjectHighlight[] = [
     slug: "abrint",
     name: "Abrint",
     copy: {
-      pt: { category: "Projeto", summary: "[ADICIONAR ESCOPO DO PROJETO]" },
-      en: { category: "Project", summary: "[ADD PROJECT SCOPE]" },
-      es: { category: "Proyecto", summary: "[AÑADIR ALCANCE DEL PROYECTO]" },
+      pt: {
+        summary: "plataforma, aplicativo e backoffice do Abrint Global Congress, para 270 expositores, 30 mil visitantes e mais de 80h de conteúdo.",
+        status: "projeto entregue e realizado.",
+      },
+      en: {
+        summary: "platform, app, and back office for Abrint Global Congress, covering 270 exhibitors, 30,000 visitors, and more than 80 hours of content.",
+        status: "project delivered and event held.",
+      },
+      es: {
+        summary: "plataforma, aplicación y back office del Abrint Global Congress, para 270 expositores, 30 mil visitantes y más de 80 horas de contenido.",
+        status: "proyecto entregado y evento realizado.",
+      },
     },
   },
 ];

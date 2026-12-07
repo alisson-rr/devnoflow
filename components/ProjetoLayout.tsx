@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { copy, type Locale } from "@/lib/portfolio-copy";
 import { sitePath } from "@/lib/site";
-import { Artwork, Contact, Footer, Header, PresentationNote, Screen } from "./Portfolio";
-import { resultPlaceholder } from "./project-data";
+import { Contact, Footer, Header, Screen } from "./Portfolio";
 
 export interface ProjetoLayoutProps {
   title: string;
@@ -13,7 +12,7 @@ export interface ProjetoLayoutProps {
   construido: { text: string; items: string[] };
   decisoes: string[];
   resultado: string[];
-  image?: { src: string; alt: string; presentation?: boolean; artwork?: boolean };
+  image?: { src: string; alt: string };
   projectSlug?: string;
   locale?: Locale;
 }
@@ -44,13 +43,8 @@ export default function ProjetoLayout({
             <p>{subtitle}</p>
           </header>
           {image && (
-            <div className={`case-cover${image.artwork ? " case-cover-artwork" : ""}`}>
-              {image.artwork ? (
-                <Artwork src={image.src} alt={image.alt} priority />
-              ) : (
-                <Screen src={image.src} alt={image.alt} priority locale={locale} />
-              )}
-              {image.presentation && <PresentationNote locale={locale} />}
+            <div className="case-cover">
+              <Screen src={image.src} alt={image.alt} priority locale={locale} />
             </div>
           )}
           <div className="case-prose">
@@ -90,7 +84,6 @@ export default function ProjetoLayout({
             {resultado.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            <p className="result-placeholder">{resultPlaceholder[locale]}</p>
           </section>
         </article>
         <Contact locale={locale} />

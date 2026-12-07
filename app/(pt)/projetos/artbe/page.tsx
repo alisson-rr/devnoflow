@@ -15,9 +15,8 @@ export default function ArtbePage() {
       title="Artbe"
       subtitle="Uma vitrine digital para produtos artesanais"
       image={{
-        src: "/assets/covers/artbe.png",
-        alt: "Composição existente da Artbe com loja desktop e celular",
-        artwork: true,
+        src: "/assets/portfolio/artbe.webp",
+        alt: "Vitrine da Artbe com navegação por categorias e produtos artesanais em destaque",
       }}
       intro={[
         "Na Artbe, meu trabalho está ligado à experiência de comércio digital e à apresentação dos produtos.",

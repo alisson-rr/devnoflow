@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { copy, type Locale } from "@/lib/portfolio-copy";
 import { sitePath } from "@/lib/site";
-import { Artwork, Contact, Footer, Header, PhonePreview } from "./Portfolio";
-import { projectHighlights, resultPlaceholder } from "./project-data";
+import { Contact, Footer, Header, PhonePreview } from "./Portfolio";
+import { projectHighlights } from "./project-data";
 
 const project = projectHighlights.find(({ slug }) => slug === "avance-kids");
 const galleryImages = [
@@ -18,7 +18,6 @@ const content = {
   pt: {
     eyebrow: "Projeto em destaque · Mobile e Full Stack",
     intro: ["Um aplicativo, um painel administrativo", "e um site conectados pelo mesmo produto."],
-    coverAlt: "Avance Kids em quatro celulares com telas do aplicativo e dados fictícios",
     contextTitle: ["Da experiência mobile", "à gestão do conteúdo."],
     context: [
       "Minha atuação no Avance Kids envolve as frentes mobile e web do produto. O aplicativo organiza triagens, planos e histórico de atividades infantis. O backoffice acompanha o conteúdo usado nessas jornadas.",
@@ -32,12 +31,10 @@ const content = {
       { alt: "Triagem de comunicação do Avance Kids com resposta fictícia e navegação entre questões", caption: "Triagem · perguntas organizadas por habilidade." },
       { alt: "Plano de atividades do Avance Kids em celular, com atribuições fictícias e progresso inicial", caption: "Plano de atividades · organização e acompanhamento." },
     ],
-    note: "Interfaces do aplicativo em uma apresentação local com dados e respostas fictícios, retrato sintético e ajustes de enquadramento.",
   },
   en: {
     eyebrow: "Featured project · Mobile and Full Stack",
     intro: ["A mobile app, an admin dashboard,", "and a website for one product."],
-    coverAlt: "Avance Kids shown on four phones with app screens and fictional data",
     contextTitle: ["From the mobile experience", "to content management."],
     context: [
       "I work on the mobile and web sides of Avance Kids. The app organizes screening, plans, and children's activity history. The admin dashboard manages the content those flows use.",
@@ -51,12 +48,10 @@ const content = {
       { alt: "Avance Kids communication screening with a fictional answer and controls to move between questions", caption: "Screening · questions grouped by skill." },
       { alt: "Avance Kids activity plan on a phone, with sample assignments and initial progress", caption: "Activity plan · assigned activities and progress tracking." },
     ],
-    note: "App screens from a local demo with fictional data and answers, a synthetic portrait, and adjusted framing.",
   },
   es: {
     eyebrow: "Proyecto destacado · Móvil y Full Stack",
     intro: ["Una aplicación, un panel administrativo", "y un sitio web para el mismo producto."],
-    coverAlt: "Avance Kids en cuatro teléfonos con pantallas de la aplicación y datos ficticios",
     contextTitle: ["De la experiencia móvil", "a la gestión de contenidos."],
     context: [
       "Trabajo en las áreas móvil y web de Avance Kids. La aplicación organiza las evaluaciones, los planes y el historial de actividades de los niños. El panel administrativo gestiona el contenido de esos recorridos.",
@@ -70,7 +65,6 @@ const content = {
       { alt: "Evaluación de la comunicación en Avance Kids con una respuesta ficticia y controles para pasar de una pregunta a otra", caption: "Evaluación · preguntas organizadas por habilidad." },
       { alt: "Plan de actividades de Avance Kids en un teléfono, con actividades ficticias y progreso inicial", caption: "Plan de actividades · organización y seguimiento." },
     ],
-    note: "Pantallas de la aplicación en una demostración local con datos y respuestas ficticios, un retrato sintético y ajustes de encuadre.",
   },
 };
 
@@ -95,15 +89,11 @@ export default function AvanceCase({ locale = "pt" }: { locale?: Locale }) {
               <span>Supabase</span>
             </div>
           </div>
-          <div className="case-cover case-cover-artwork">
-            <Artwork src="/assets/AvanceKids/capa-artistica-v1.png" alt={labels.coverAlt} priority />
-          </div>
           <div className="case-context">
             <h2>{labels.contextTitle[0]}<br />{labels.contextTitle[1]}</h2>
             <div>
               {labels.context.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <p>{project?.copy[locale].summary}</p>
-              <p className="result-placeholder">{resultPlaceholder[locale]}</p>
               <a href="https://avancekids.com" className="text-link" target="_blank" rel="noopener noreferrer">
                 {labels.website} <ArrowUpRight size={17} aria-hidden="true" />
               </a>
@@ -119,7 +109,7 @@ export default function AvanceCase({ locale = "pt" }: { locale?: Locale }) {
           </div>
           <div className="case-note">
             <span className="status-dot" aria-hidden="true" />
-            <p>{labels.note}</p>
+            <p>{copy[locale].hero.demoData}</p>
           </div>
         </section>
         <Contact locale={locale} />

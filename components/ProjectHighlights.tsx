@@ -4,20 +4,23 @@ import { ArrowUpRight } from "lucide-react";
 import { catalogCopy } from "@/lib/catalog-copy";
 import { copy, type Locale } from "@/lib/portfolio-copy";
 import { sitePath } from "@/lib/site";
-import { avanceScreens, projectHighlights, resultPlaceholder, type ProjectScreen } from "./project-data";
+import { avanceScreens, projectHighlights, type ProjectScreen } from "./project-data";
 
 const secondary = [
   {
-    name: "ICÔNICO!", slug: "iconico", image: "/assets/covers/iconico.svg",
+    name: "ICÔNICO!", slug: "iconico",
     category: "Editor e comércio digital",
     summary: "Configuração visual de quadros, com opções de formato, tamanho, margem e acabamento.",
-    alt: "Composição do editor ICÔNICO com uma arte abstrata de exemplo",
   },
   {
-    name: "Artbe", slug: "artbe", image: "/assets/covers/artbe.png",
+    name: "Artbe", slug: "artbe", image: "/assets/portfolio/artbe.webp",
     category: "Comércio digital",
     summary: "Uma experiência de loja com catálogo de produtos e navegação de compra.",
-    alt: "Composição existente da Artbe com loja desktop e celular",
+    alt: {
+      pt: "Captura da loja online Artbe com o catálogo de produtos",
+      en: "Screenshot of the Artbe online store showing its product catalog",
+      es: "Captura de la tienda en línea Artbe con su catálogo de productos",
+    },
   },
 ];
 
@@ -31,17 +34,25 @@ export function AppScreens({ screens, locale, priority = false }: { screens: Pro
   );
 }
 
+function ProjectFacts({ project, locale }: { project: (typeof projectHighlights)[number]; locale: Locale }) {
+  const labels = copy[locale].projects;
+  const { summary, status } = project.copy[locale];
+  return (
+    <dl className="project-facts">
+      <div><dt>{project.slug === "abrint" ? labels.scope : labels.solves}</dt><dd>{summary}</dd></div>
+      <div><dt>{labels.status}</dt><dd>{status}</dd></div>
+    </dl>
+  );
+}
+
 export function AvanceHighlight({ locale }: { locale: Locale }) {
   const labels = copy[locale].projects;
   const project = projectHighlights.find((entry) => entry.slug === "avance-kids")!;
-  const text = project.copy[locale];
   return (
     <article className="fixwear-feature avance-feature" id={project.slug}>
       <div className="feature-copy">
-        <p className="eyebrow">{text.category}</p>
         <h3>{project.name}</h3>
-        <p>{text.summary}</p>
-        <p className="result-placeholder">{resultPlaceholder[locale]}</p>
+        <ProjectFacts project={project} locale={locale} />
         <div className="feature-links">
           <Link href={sitePath(locale, { project: project.slug })} className="text-link" aria-label={`${labels.case} ${project.name}`}>
             {labels.case} <ArrowUpRight size={19} aria-hidden="true" />
@@ -60,20 +71,12 @@ export function AvanceHighlight({ locale }: { locale: Locale }) {
 export function ProjectCards({ locale, includeSecondary = false }: { locale: Locale; includeSecondary?: boolean }) {
   const labels = copy[locale].projects;
   return (
-    <div className={`project-grid${includeSecondary ? "" : " project-grid-text"}`}>
+    <div className="project-grid project-grid-text">
       {projectHighlights.filter((project) => project.slug !== "avance-kids").map((project) => {
-        const text = project.copy[locale];
         return (
           <article className="project-card" id={project.slug} key={project.slug}>
-            {includeSecondary && project.image && (
-              <div className={`project-image project-image-${project.slug}`}>
-                <Image {...project.image} alt={text.alt ?? project.name} sizes="(max-width: 760px) 92vw, (max-width: 1000px) 44vw, 33vw" />
-              </div>
-            )}
-            <div className="project-meta">{text.category}</div>
             <h3>{project.name}</h3>
-            <p>{text.summary}</p>
-            <p className="result-placeholder">{resultPlaceholder[locale]}</p>
+            <ProjectFacts project={project} locale={locale} />
             {project.href && (
               <Link href={sitePath(locale, { project: project.slug })} className="text-link" aria-label={`${labels.case} ${project.name}`}>
                 {labels.case} <ArrowUpRight size={17} aria-hidden="true" />
@@ -86,9 +89,11 @@ export function ProjectCards({ locale, includeSecondary = false }: { locale: Loc
         const translation = catalogCopy[locale].projects[project.name];
         return (
           <article className="project-card" id={project.slug} key={project.slug}>
-            <div className={`project-image project-image-${project.slug}`}>
-              <Image src={project.image} alt={translation?.imageAlt ?? project.alt} width={1600} height={1000} sizes="(max-width: 760px) 92vw, 33vw" />
-            </div>
+            {project.image && (
+              <div className={`project-image project-image-${project.slug}`}>
+                <Image src={project.image} alt={project.alt[locale]} width={966} height={599} sizes="(max-width: 760px) 92vw, 33vw" />
+              </div>
+            )}
             <div className="project-meta">{translation?.type ?? project.category}</div>
             <h3>{translation?.name ?? project.name}</h3>
             <p>{translation?.text ?? project.summary}</p>

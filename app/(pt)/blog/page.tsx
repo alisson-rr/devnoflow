@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { blogCoverSize, blogDescription, blogFeedPath, getPosts, postCover, postDate } from "@/lib/blog";
+import { blogDescription, blogFeedPath, getPosts, postDate } from "@/lib/blog";
 import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
     title: "Blog de tecnologia para empresas | Alisson Rosa",
     description: blogDescription,
     url: "/blog",
-    images: [{ url: postCover("automacao-com-ia-no-whatsapp"), ...blogCoverSize, alt: "Ilustração de um celular em um fluxo de atendimento" }],
   },
 };
 
@@ -62,15 +60,12 @@ export default function BlogPage({ searchParams }: { searchParams: { q?: string 
         <div className={styles.cards}>
           {matches.map((post) => (
             <article className={styles.card} key={post.slug}>
-              <Image className={styles.cover} src={postCover(post.slug)} alt={post.coverAlt} {...blogCoverSize} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 950px) 50vw, 390px" />
-              <div className={styles.cardText}>
-                <time dateTime={post.date}>{postDate(post.date)}</time>
-                <h2><Link className={styles.articleLink} href={`/blog/${post.slug}`}>{post.title}</Link></h2>
-                <p>{post.summary}</p>
-                <ul className={styles.tags} aria-label="Temas">
-                  {post.tags.map((tag) => <li key={tag}><Link href={{ pathname: "/blog", query: { tag } }}>{tag}</Link></li>)}
-                </ul>
-              </div>
+              <time dateTime={post.date}>{postDate(post.date)}</time>
+              <h2><Link className={styles.articleLink} href={`/blog/${post.slug}`}>{post.title}</Link></h2>
+              <p>{post.summary}</p>
+              <ul className={styles.tags} aria-label="Temas">
+                {post.tags.map((tag) => <li key={tag}><Link href={{ pathname: "/blog", query: { tag } }}>{tag}</Link></li>)}
+              </ul>
             </article>
           ))}
         </div>

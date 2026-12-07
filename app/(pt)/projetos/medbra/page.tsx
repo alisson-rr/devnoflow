@@ -14,13 +14,8 @@ export default function MedbraPage() {
       projectSlug="medbra"
       title="Medbrá"
       subtitle="Aplicativo do paciente para acesso à telemedicina"
-      image={{
-        src: "/assets/covers/medbra-art.png",
-        alt: "Arte de apresentação da Medbrá com telas mobile em perspectiva sobre fundo azul-escuro",
-        artwork: true,
-      }}
       intro={[
-        "Apresento aqui o recorte do aplicativo do paciente da Medbrá, com telas de entrada e organização da conta.",
+        "O aplicativo do paciente da Medbrá reúne os caminhos de entrada e de gestão da conta.",
       ]}
       problema={{
         text: "Caminhos do paciente no aplicativo:",
@@ -30,7 +25,7 @@ export default function MedbraPage() {
         ],
       }}
       construido={{
-        text: "Telas apresentadas neste recorte:",
+        text: "Telas do aplicativo:",
         items: [
           "Boas-vindas, cadastro e login",
           "Perfil e histórico de pagamentos",

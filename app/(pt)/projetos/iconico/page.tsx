@@ -14,12 +14,6 @@ export default function IconicoPage() {
       projectSlug="iconico"
       title="ICÔNICO!"
       subtitle="Configuração visual de quadros personalizados"
-      image={{
-        src: "/assets/covers/iconico.svg",
-        alt: "Composição do editor ICÔNICO com uma arte abstrata de exemplo",
-        artwork: true,
-        presentation: true,
-      }}
       intro={[
         "A ICÔNICO! apresenta uma experiência de personalização de quadros, com prévia da moldura e opções de composição.",
         "Meu foco neste recorte foi organizar as escolhas do produto ao lado da prévia visual.",

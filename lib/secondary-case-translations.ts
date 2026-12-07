@@ -6,9 +6,8 @@ export const secondaryCaseTranslations = {
       title: "Artbe",
       subtitle: "An online storefront for handmade products",
       image: {
-        src: "/assets/covers/artbe.png",
-        alt: "Artbe storefront on desktop and mobile",
-        artwork: true,
+        src: "/assets/portfolio/artbe.webp",
+        alt: "Artbe storefront with product categories and featured handmade items",
       },
       intro: [
         "My work on Artbe centered on the shopping experience and how products are presented.",
@@ -39,9 +38,8 @@ export const secondaryCaseTranslations = {
       title: "Artbe",
       subtitle: "Un escaparate digital para productos artesanales",
       image: {
-        src: "/assets/covers/artbe.png",
-        alt: "Tienda Artbe en versión de escritorio y móvil",
-        artwork: true,
+        src: "/assets/portfolio/artbe.webp",
+        alt: "Tienda Artbe con categorías y productos artesanales destacados",
       },
       intro: [
         "Mi trabajo en Artbe se centró en la experiencia de compra y la presentación de los productos.",
@@ -227,12 +225,6 @@ export const secondaryCaseTranslations = {
     en: {
       title: "ICÔNICO!",
       subtitle: "Visual configurator for custom framed artwork",
-      image: {
-        src: "/assets/covers/iconico.svg",
-        alt: "ICÔNICO editor showing sample abstract artwork",
-        artwork: true,
-        presentation: true,
-      },
       intro: [
         "ICÔNICO! lets shoppers customize framed artwork, preview the frame, and choose how the finished piece will look.",
         "I focused on arranging the product choices alongside the visual preview.",
@@ -262,12 +254,6 @@ export const secondaryCaseTranslations = {
     es: {
       title: "ICÔNICO!",
       subtitle: "Configurador visual de cuadros personalizados",
-      image: {
-        src: "/assets/covers/iconico.svg",
-        alt: "Editor de ICÔNICO con una obra abstracta de ejemplo",
-        artwork: true,
-        presentation: true,
-      },
       intro: [
         "ICÔNICO! permite personalizar cuadros con una vista previa del marco y opciones para definir cómo quedará la pieza.",
         "Mi trabajo se centró en organizar las opciones del producto junto a la vista previa.",
@@ -299,20 +285,15 @@ export const secondaryCaseTranslations = {
     en: {
       title: "Medbrá",
       subtitle: "Patient app for accessing telemedicine",
-      image: {
-        src: "/assets/covers/medbra-art.png",
-        alt: "Medbrá app screens shown at an angle on a dark blue background",
-        artwork: true,
-      },
       intro: [
-        "This case shows part of Medbrá’s patient app, including the screens for getting started and managing an account.",
+        "Medbrá’s patient app brings together the steps for getting started and managing an account.",
       ],
       problema: {
         text: "The app needed to support two parts of the patient journey.",
         items: ["Registering and accessing an account", "Choosing a plan and viewing scheduled appointments"],
       },
       construido: {
-        text: "The case shows the following areas of the app.",
+        text: "The app includes these screens.",
         items: ["Welcome, registration, and login screens", "Profile and payment history"],
       },
       decisoes: [
@@ -326,20 +307,15 @@ export const secondaryCaseTranslations = {
     es: {
       title: "Medbrá",
       subtitle: "Aplicación para que los pacientes accedan a la telemedicina",
-      image: {
-        src: "/assets/covers/medbra-art.png",
-        alt: "Pantallas de la aplicación de Medbrá en perspectiva sobre un fondo azul oscuro",
-        artwork: true,
-      },
       intro: [
-        "El caso muestra parte de la aplicación de Medbrá para pacientes, incluidas las pantallas para empezar y gestionar la cuenta.",
+        "La aplicación de Medbrá reúne los pasos para empezar a usar el servicio y gestionar la cuenta.",
       ],
       problema: {
         text: "La aplicación debía cubrir dos partes de la experiencia del paciente.",
         items: ["Registro y acceso a la cuenta", "Selección de plan y consulta de citas programadas"],
       },
       construido: {
-        text: "El caso muestra las siguientes áreas de la aplicación.",
+        text: "La aplicación incluye estas pantallas.",
         items: ["Bienvenida, registro e inicio de sesión", "Perfil e historial de pagos"],
       },
       decisoes: [

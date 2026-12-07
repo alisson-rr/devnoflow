@@ -1,20 +1,10 @@
 import type { ProjetoLayoutProps } from "@/components/ProjetoLayout";
 
-function cover(slug: string, alt: string) {
-  return {
-    src: `/assets/covers/${slug}.svg`,
-    alt,
-    artwork: true,
-    presentation: true,
-  };
-}
-
 export const highlightCaseTranslations = {
   "agenda-magnetica": {
     en: {
       title: "Agenda Magnética",
       subtitle: "Clinic management and automation platform",
-      image: cover("agenda-magnetica", "Agenda Magnética’s weekly calendar and management dashboard"),
       intro: [
         "Agenda Magnética helps clinics manage appointment schedules, ongoing care, and finances in their daily operations.",
         "I focused on connecting the schedules with client records and finances, taking into account the tasks of the staff who manage appointments every day.",
@@ -53,7 +43,6 @@ export const highlightCaseTranslations = {
     es: {
       title: "Agenda Magnética",
       subtitle: "Plataforma de gestión y automatización para clínicas",
-      image: cover("agenda-magnetica", "Agenda semanal y panel de gestión de Agenda Magnética"),
       intro: [
         "Agenda Magnética ayuda a las clínicas a organizar sus citas, la atención recurrente y el control financiero del día a día.",
         "Me centré en conectar la agenda con los registros y las finanzas, teniendo en cuenta las tareas de quienes gestionan la atención a diario.",
@@ -94,7 +83,6 @@ export const highlightCaseTranslations = {
     en: {
       title: "Embrapa",
       subtitle: "Multi-step forms and social and environmental indicators",
-      image: cover("embrapa", "Social and environmental indicators form filled in with sample data"),
       intro: [
         "I worked on an application that collects structured information and displays social and environmental indicators.",
         "The image shows the data collection form filled in with sample data to protect respondents’ information.",
@@ -127,7 +115,6 @@ export const highlightCaseTranslations = {
     es: {
       title: "Embrapa",
       subtitle: "Formularios por etapas e indicadores socioambientales",
-      image: cover("embrapa", "Formulario de indicadores socioambientales con datos ficticios"),
       intro: [
         "Trabajé en una aplicación para recopilar información estructurada y presentar indicadores socioambientales.",
         "La imagen muestra el formulario de recopilación con datos ficticios para preservar la información de quienes responden.",
@@ -162,7 +149,6 @@ export const highlightCaseTranslations = {
     en: {
       title: "FlowUp",
       subtitle: "Multi-step forms and contact follow-up workflows",
-      image: cover("flowup", "FlowUp form and workflow editors with sample data"),
       intro: [
         "FlowUp connects form creation with rules for following up with contacts. It has separate areas for content and workflow settings.",
         "I focused on editing form steps and configuring the actions associated with each response.",
@@ -198,7 +184,6 @@ export const highlightCaseTranslations = {
     es: {
       title: "FlowUp",
       subtitle: "Formularios por etapas y flujos de seguimiento de contactos",
-      image: cover("flowup", "Editores de formularios y flujos de FlowUp con datos de ejemplo"),
       intro: [
         "FlowUp conecta la creación de formularios con las reglas de seguimiento de contactos. Tiene áreas separadas para el contenido y la configuración del flujo.",
         "Me centré en la edición de las etapas del formulario y en la configuración de las acciones asociadas a cada respuesta.",
@@ -236,7 +221,6 @@ export const highlightCaseTranslations = {
     en: {
       title: "LicitAI",
       subtitle: "Admin interface for subscribers and payments",
-      image: cover("licitai", "LicitAI administration dashboard with sample subscribers"),
       intro: [
         "This part of LicitAI covers the admin area, with an overview of key metrics and access to subscriber and payment tasks.",
         "I worked on the layout of the dashboard and navigation between these areas.",
@@ -270,7 +254,6 @@ export const highlightCaseTranslations = {
     es: {
       title: "LicitAI",
       subtitle: "Interfaz administrativa para suscriptores y pagos",
-      image: cover("licitai", "Panel administrativo de LicitAI con suscriptores ficticios"),
       intro: [
         "Este apartado de LicitAI muestra el área administrativa, con una vista inicial de indicadores y acceso a las tareas de suscriptores y pagos.",
         "Trabajé en la organización del panel y en la navegación entre estas áreas.",
@@ -306,7 +289,6 @@ export const highlightCaseTranslations = {
     en: {
       title: "RiosVist",
       subtitle: "Organizing, standardizing, and managing property inspection reports",
-      image: cover("riosvist", "RiosVist inspection records with sample discrepancies"),
       intro: [
         "RiosVist records property inspections and organizes information by area and inspected item.",
         "I focused on structuring data collected in the field so it could support the preparation of reports.",
@@ -345,7 +327,6 @@ export const highlightCaseTranslations = {
     es: {
       title: "RiosVist",
       subtitle: "Organización, estandarización y gestión de informes de inspección",
-      image: cover("riosvist", "Registros de inspección de RiosVist con discrepancias ficticias"),
       intro: [
         "RiosVist registra inspecciones de inmuebles y organiza la información por espacio y elemento inspeccionado.",
         "Me centré en estructurar los datos recogidos en campo para facilitar la preparación de los informes.",

@@ -14,12 +14,6 @@ export default function FlowupPage() {
       projectSlug="flowup"
       title="FlowUp"
       subtitle="Formulários por etapas e configuração de fluxos de atendimento"
-      image={{
-        src: "/assets/covers/flowup.svg",
-        alt: "Composição do FlowUp com editor de formulários e workflow, usando dados fictícios",
-        artwork: true,
-        presentation: true,
-      }}
       intro={[
         "O FlowUp aproxima a criação de formulários das regras de acompanhamento de um contato, com áreas próprias para conteúdo e workflow.",
         "Meu foco neste recorte foi organizar a edição das etapas e a configuração das ações previstas para cada resposta.",

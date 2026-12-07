@@ -14,12 +14,6 @@ export default function EmbrapaPage() {
       projectSlug="embrapa"
       title="Embrapa"
       subtitle="Formulários em etapas e indicadores socioambientais"
-      image={{
-        src: "/assets/covers/embrapa.svg",
-        alt: "Composição do formulário socioambiental com dados fictícios",
-        artwork: true,
-        presentation: true,
-      }}
       intro={[
         "Minha experiência neste projeto envolve uma aplicação para coleta estruturada de informações e apresentação de indicadores socioambientais.",
         "O recorte visual mostra o formulário de coleta preenchido com dados fictícios, preservando as informações de quem responde.",

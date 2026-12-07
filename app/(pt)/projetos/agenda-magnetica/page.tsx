@@ -14,12 +14,6 @@ export default function AgendaMagneticaPage() {
       projectSlug="agenda-magnetica"
       title="Agenda Magnética"
       subtitle="Plataforma de gestão e automação para clínicas"
-      image={{
-        src: "/assets/covers/agenda-magnetica.svg",
-        alt: "Composição da Agenda Magnética com agenda semanal e painel de gestão",
-        artwork: true,
-        presentation: true,
-      }}
       intro={[
         "A Agenda Magnética é uma plataforma criada para organizar a rotina operacional de clínicas que dependem de agenda, atendimento recorrente e controle financeiro.",
         "Meu foco neste projeto foi conectar a agenda aos cadastros e ao financeiro, considerando as tarefas de quem acompanha o atendimento todos os dias.",

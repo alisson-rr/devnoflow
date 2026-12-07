@@ -1789,15 +1789,28 @@ button:focus-visible {
 .more-projects .text-link {
   min-height: 44px;
 }
-.project-card .result-placeholder,
-.feature-copy .result-placeholder,
-.result-placeholder {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
+.project-facts {
+  display: grid;
+  gap: 10px;
+  max-width: 56ch;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
 }
-.project-card .result-placeholder {
-  margin-bottom: 0;
+.project-facts dt,
+.project-facts dd {
+  display: inline;
+}
+.project-facts dt {
+  margin-inline-end: 6px;
+  font-weight: 700;
+}
+.project-facts dd {
+  margin: 0;
+}
+.feature-copy .project-facts {
+  color: #dbe9f9;
 }
 .services-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
