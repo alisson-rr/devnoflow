@@ -1,0 +1,82 @@
+html:has(#dnf-home) {
+  scroll-padding-top: 0;
+}
+body:has(#dnf-home) {
+  background: #0a0b10;
+}
+#dnf-home {
+  --home-width: 76rem;
+  --home-title: clamp(1.5rem, 0.875rem + 2.9cqw, 3.0625rem);
+  --home-intro: clamp(0.9375rem, 0.74rem + 0.52cqw, 1.125rem);
+  --home-space: clamp(2.75rem, 5.65cqw, 4.25rem);
+  /* A luz atravessa os limites das seções. As duas elipses se dissipam antes da repetição. */
+  background-color: #0a0b10;
+  background-image:
+    radial-gradient(ellipse 37% 29% at 78% 30%, #666ed511, transparent),
+    radial-gradient(ellipse 47% 24% at 26% 75%, #686de009, transparent);
+  background-size: 100% clamp(80rem, 145vw, 124rem);
+  background-position: center top;
+  background-repeat: repeat-y;
+  color-scheme: dark;
+  isolation: isolate;
+  line-height: normal;
+}
+#dnf-home > main > :is(section, #dnf-opening),
+#dnf-rodape {
+  width: 100%;
+  max-width: var(--home-width);
+  margin-inline: auto;
+}
+#dnf-home :is(h1, h2, h3, p) {
+  pointer-events: auto;
+}
+#dnf-home :is(.dp-stage > canvas, .dv-atmos, .cx-scene > canvas) {
+  mask-image:
+    linear-gradient(transparent, #000 17%, #000 82%, transparent),
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+#dnf-home :is(.fp-art, .ds-figure) canvas {
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+#dnf-home [id] {
+  scroll-margin-top: 0;
+}
+#dnf-home :is(a, button) {
+  cursor: pointer;
+}
+#dnf-home :is(a, button):focus-visible {
+  outline: 2px solid #aab1ff;
+  outline-offset: 3px;
+}
+#dnf-home ::selection {
+  background: #b2b9ff;
+  color: #0a0b10;
+}
+#dnf-home dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  transform: none;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+html:has(#dnf-home dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(#dnf-home) {
+    scroll-behavior: auto;
+  }
+}
+html:has(#dnf-home[data-reduced-motion="true"]) {
+  scroll-behavior: auto;
+}
+#dnf-home[data-reduced-motion="true"] *,
+#dnf-home[data-reduced-motion="true"] *::before,
+#dnf-home[data-reduced-motion="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+}

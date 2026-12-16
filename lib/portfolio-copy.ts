@@ -26,7 +26,7 @@ export const copy = {
   pt: {
     meta: {
       home: {
-        title: "Desenvolvedor Full Stack e automações com IA",
+        title: "Dev no Flow — Aplicativos, automações e IA",
         description: "Sou Alisson Rosa. Desenvolvo sistemas sob medida, integrações e automações com IA para negócios e agências.",
       },
       projects: {

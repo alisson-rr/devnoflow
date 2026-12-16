@@ -14,6 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...localizedPages.flatMap((page) => locales.map((locale) => ({ url: siteUrl + sitePath(locale, page) }))),
     { url: `${siteUrl}/blog` },
-    ...getPosts().map((post) => ({ url: `${siteUrl}/blog/${post.slug}`, lastModified: post.date })),
+    ...getPosts().map((post) => ({ url: `${siteUrl}/blog/${post.slug}`, lastModified: post.updated ?? post.date })),
   ];
 }

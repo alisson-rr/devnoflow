@@ -1,0 +1,90 @@
+.rail {
+  --duration: 160ms;
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: clamp(12px, 1.25vw, 20px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+}
+
+.rail a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 30px;
+  height: 28px;
+  border-radius: 5px;
+}
+
+.rail a::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  border-radius: 2px;
+  background: #898ea9;
+  transition: width var(--duration), background-color var(--duration);
+}
+
+.rail a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 75%;
+  right: 0;
+  width: 4px;
+  height: 1px;
+  background: #45495b;
+  box-shadow: 0 7px #45495b, 0 14px #45495b;
+  pointer-events: none;
+}
+
+.rail a:is(:hover, :focus-visible)::before {
+  width: 17px;
+  background: #d4d7ff;
+}
+
+.rail a[aria-current]::before {
+  width: 22px;
+  height: 2px;
+  background: #9199ff;
+}
+
+.rail span {
+  position: absolute;
+  right: 100%;
+  padding: 5px 9px;
+  border: 1px solid #34374a;
+  border-radius: 6px;
+  background: #14151e;
+  color: #f6f6fa;
+  font: 500 12px/1.3 "Inter", Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity var(--duration), transform var(--duration);
+}
+
+.rail a:focus-visible span,
+.rail:not(:has(:focus-visible)) a:hover span {
+  opacity: 1;
+  transform: none;
+}
+
+:global(#dnf-home[data-reduced-motion="true"]) .rail {
+  --duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    --duration: 0s;
+  }
+}
+
+@media (max-width: 899px), (max-height: 499px), (pointer: coarse) {
+  .rail {
+    display: none;
+  }
+}
