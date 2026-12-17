@@ -1,5 +1,13 @@
 {
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "devnoflow\\.vercel\\.app" }],
+      "destination": "https://devnoflow.com.br/:path*",
+      "permanent": true
+    }
+  ]
 }
