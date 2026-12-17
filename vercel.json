@@ -4,6 +4,12 @@
   "outputDirectory": ".next",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "devnoflow\\.vercel\\.app" }],
+      "destination": "https://devnoflow.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "devnoflow\\.vercel\\.app" }],
       "destination": "https://devnoflow.com.br/:path*",
