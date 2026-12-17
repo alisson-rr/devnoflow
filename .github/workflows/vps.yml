@@ -1,0 +1,49 @@
+name: Pacote Dev no Flow para VPS
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_PUBLIC_SITE_URL: https://devnoflow.com.br
+      NEXT_TELEMETRY_DISABLED: "1"
+      DEVNOFLOW_VPS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar e validar o pacote Linux
+        run: |
+          docker run --rm -v "$PWD:/site" -w /site \
+            -e NEXT_PUBLIC_SITE_URL -e NEXT_TELEMETRY_DISABLED -e DEVNOFLOW_VPS \
+            node:22-alpine sh -eu -c '
+              npm ci --no-audit --no-fund
+              npm install --no-save --no-audit --no-fund sharp@0.34.5
+              npm run build
+              cp -R public .next/standalone/
+              cp -R .next/static .next/standalone/.next/
+              mkdir -p .next/standalone/content
+              cp -R content/blog .next/standalone/content/
+              cp -R node_modules/@img .next/standalone/node_modules/
+              cd .next/standalone
+              HOSTNAME=127.0.0.1 PORT=3087 node server.js &
+              pid=$!
+              for i in $(seq 1 20); do
+                if wget -q -O /dev/null http://127.0.0.1:3087/; then break; fi
+                sleep 1
+              done
+              node /site/scripts/check-preview.mjs
+              kill "$pid"
+              tar -czf /site/devnoflow.tar.gz .
+            '
+          sha256sum devnoflow.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devnoflow-${{ github.sha }}
+          path: devnoflow.tar.gz
+          if-no-files-found: error
+          retention-days: 3

@@ -207,7 +207,7 @@ assert(fixwear.includes("Desenvolvi sozinho todo o aplicativo da FixWear, inclui
 assert(fixwear.includes("Telas com dados de demonstração"), "legenda das telas FixWear");
 console.log("OK: seis telas FixWear com legenda de demonstração.");
 
-const official = "https://devnoflow.vercel.app";
+const official = process.env.NEXT_PUBLIC_SITE_URL || "https://devnoflow.vercel.app";
 const canonicalUrl = (path) => official + (path === "/" ? "" : path);
 const regionalRoutes = [["pt-BR", "/", "/projetos"], ["en", "/en", "/en/projects"], ["es", "/es", "/es/proyectos"]];
 const localizedCases = regionalRoutes.map(([lang, , index]) => caseSlugs.map((slug) => ({

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { copy, localeInfo, locales, type Locale } from "./portfolio-copy";
 
-export const siteUrl = "https://devnoflow.vercel.app";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devnoflow.vercel.app";
 export const contactUrl = "https://wa.me/5551994408307";
 export const emailAddress = "dev.alisson.rosa@gmail.com";
 export const linkedInUrl = "https://www.linkedin.com/in/dev-alissonrosa/";
